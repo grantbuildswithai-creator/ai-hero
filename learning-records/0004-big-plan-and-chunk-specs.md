@@ -4,7 +4,7 @@ While reading Lesson 3, the owner said they "love" `/grill-me`, then asked wheth
 their `DESIGN-PLAN.md`. After a side-by-side comparison (scope, where it lives, how long it lasts),
 they chose the layered pattern: one big plan per project, plus a smaller spec for each big chunk.
 
-**Evidence:** owner's messages in chat, 2026-12-08. They hadn't reported a Lesson 3 quiz score yet.
+**Evidence:** owner's messages in chat, 2026-12-08. Lesson 3 quiz: **5 of 5** (owner's report, same day).
 
 **Implication:** the owner is linking Matt's ideas to their own files rather than just memorizing
 steps, which suits the Phase 2 standard work. They then chose separate spec files linked from the plan,

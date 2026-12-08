@@ -27,8 +27,9 @@
   `Start-Process chrome "<url>"` when sharing lesson links.
 - Lesson 3 (`lessons/0003-the-project-loop.html`, built 2026-12-08): the grill → spec → tickets →
   build → handoff loop, mapped to our house files (`DESIGN-PLAN.md` = spec, `HANDOFF.md` = handoff).
-  Its "try it for real" task is `/grill-me` on the Phase 2 start-up checklist. Not taken yet: add a
-  learning record once the owner has done it.
+  Its "try it for real" task is `/grill-me` on the Phase 2 start-up checklist. Taken 2026-12-08: 5 of 5
+  (`learning-records/0004`). The owner loved `/grill-me`.
+- The `grilling` skill (what `/grill-me` calls) can be started by the agent when the owner asks for a grill.
 - Candidate Lesson 4: slimming `AGENTS.md` with Matt's rules (the Phase 1 exercise).
 - Matt's `/teach`, `/grill-me` and `/handoff` can only be started by the owner typing them
   (`disable-model-invocation: true`), so suggest them rather than waiting for an agent to run them.
