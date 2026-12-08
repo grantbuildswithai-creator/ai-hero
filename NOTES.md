@@ -20,8 +20,11 @@
 ## Log of open teaching threads
 - 2026-12-08: owner didn't understand "file-naming rule". Needs a short lesson on why
   `HANDOFF.md` and `handoff.md` can be two different files (case sensitivity).
-  **Addressed by Lesson 2** (`lessons/0002-file-names-and-capitals.html`, built 2026-12-08). Not
-  taken yet: add a learning record once the owner has done it.
+  **Addressed by Lesson 2** (`lessons/0002-file-names-and-capitals.html`, built 2026-12-08).
+  Taken 2026-12-08: 3 of 5, owner reviewed and moved on (`learning-records/0003`). Re-check case
+  sensitivity in passing during Phase 2/3 work, not as a new lesson.
+- 2026-12-08: owner asked for links to open in Chrome, not inside the app. Open them with
+  `Start-Process chrome "<url>"` when sharing lesson links.
 - Next lesson (Lesson 3): the grill → spec → tickets → build → handoff loop.
 - Matt's `/teach`, `/grill-me` and `/handoff` can only be started by the owner typing them
   (`disable-model-invocation: true`), so suggest them rather than waiting for an agent to run them.

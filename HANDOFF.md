@@ -13,19 +13,22 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 - **Phase 1b done:** public repo `grantbuildswithai-creator/ai-hero`, website live at
   https://grantbuildswithai.com/ai-hero/ (GitHub Pages, from `main` at the repo root). Checked 2026-12-08:
   every page and asset returns 200, the live files match the repo, and no private details are on the pages.
-  Not yet clicked through in a browser on the live site. The quizzes were tested locally.
+  The owner took Lessons 1 and 2 on the live site (2026-12-08) and reported nothing broken.
 - **Pushing here:** the owner's default GitHub login is the personal account, so push with the brand
   login for that one command (PowerShell: `$env:GH_TOKEN = gh auth token --user grantbuildswithai-creator`,
   then `git push`, then `Remove-Item Env:GH_TOKEN`), or run `gh-use ai` first (switches every terminal).
 
 ## Next steps
-1. Owner takes Lessons 1 and 2 on the website. Then the agent writes the next learning record from how it went.
-2. Owner types `/teach` to start Lesson 3: the grill → spec → tickets → build → handoff loop.
-3. Owner checks `MISSION.md` ("Out of scope" was guessed).
-4. Finish Phase 1: slim `AGENTS.md` per Matt's rules (an exercise). Then Phase 2 (house standard).
+1. Owner types `/teach` to start Lesson 3: the grill → spec → tickets → build → handoff loop.
+2. Owner checks `MISSION.md` ("Out of scope" was guessed).
+3. Finish Phase 1: slim `AGENTS.md` per Matt's rules (an exercise). Then Phase 2 (house standard).
    Phase 3 cleanup happens in the owner's private cleanup repo, not here.
 
 ## Session log
+### 2026-12-08, second session (Claude Code)
+- Owner took Lessons 1 (5/5) and 2 (3/5, reviewed, moved on). Wrote `learning-records/0003`.
+- Owner prefers links opened in Chrome; noted in `NOTES.md`.
+
 ### 2026-12-08 (Claude Code)
 - Researched Matt Pocock's AI Hero material and Meta's Muse. Set up the learning workspace, Lesson 1,
   and Matt's skills. A second session built Lesson 2.
