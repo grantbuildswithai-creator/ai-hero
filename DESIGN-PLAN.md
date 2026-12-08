@@ -78,8 +78,9 @@ One short written standard, kept in `docs/standards/`, that every project follow
   `DESIGN-PLAN.md`, `HANDOFF.md`, and optionally `GLOSSARY.md`.
 - **Project lifecycle:** idea → grill → plan or spec → tickets → build in small tested slices → review → handoff → maintain.
 - **Planning levels (decided 2026-12-08):** one "big plan" per project (`DESIGN-PLAN.md`), plus a
-  smaller spec for each chunk big enough to need one (grill → spec → tickets). Still open: whether a
-  spec is its own file or a section of `DESIGN-PLAN.md`, and when a chunk is "big enough".
+  smaller spec for each chunk big enough to need one (grill → spec → tickets). **Each spec is its own
+  file** in `docs/specs/` (lowercase-kebab-case, e.g. `phase-2-house-standard.md`), and `DESIGN-PLAN.md`
+  links to it from that phase: progressive disclosure. Still open: when a chunk is "big enough".
 - **Session routine:** pull before work, read AGENTS.md and the handoff, commit and push after, update the handoff.
 - A **starter template repo**, so every new project starts the same way.
 
@@ -150,8 +151,8 @@ Meta's separate coding agent, **Muse Code** (beta), is a different product
 - **Public course on the brand account**, `grantbuildswithai-creator/ai-hero`, published with GitHub
   Pages. Private details live in a separate private repo.
 - **Planning levels:** a big plan per project (`DESIGN-PLAN.md`) plus a smaller spec for each big
-  chunk, like Matt's `/to-spec`. Owner's choice after comparing the two in Lesson 3. Details go into
-  the Phase 2 grill.
+  chunk, like Matt's `/to-spec`. Owner's choice after comparing the two in Lesson 3. Specs are
+  **separate files** in `docs/specs/`, linked from the plan. "How big is big enough" goes into the Phase 2 grill.
 - **Stay on the core mission:** lessons are written for the owner, to teach them and help them
   work better with AI coding agents. A friends' version is a possible later rewrite, not current work.
 

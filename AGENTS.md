@@ -74,4 +74,5 @@ Commits use the brand account's GitHub "noreply" email (set in this repo's local
 - **2026-12-08:** Line-endings standard adopted (`docs/standards/line-endings.md`): LF everywhere via
   `.gitattributes`, because the owner works cross-platform. Owner: "work under general conventions".
 - **2026-12-08:** Planning levels: one big plan per project (`DESIGN-PLAN.md`) plus a smaller spec for
-  each big chunk (grill → spec → tickets). Where specs live is still open (Phase 2 grill).
+  each big chunk (grill → spec → tickets). Specs are separate files in `docs/specs/`, linked from
+  `DESIGN-PLAN.md`.

@@ -7,6 +7,6 @@ they chose the layered pattern: one big plan per project, plus a smaller spec fo
 **Evidence:** owner's messages in chat, 2026-12-08. They hadn't reported a Lesson 3 quiz score yet.
 
 **Implication:** the owner is linking Matt's ideas to their own files rather than just memorizing
-steps, which suits the Phase 2 standard work. The open details (spec as a file or a section, and what
-counts as "big enough") belong in the Phase 2 `/grill-me`. Roadmap → epic → ticket is a natural next
+steps, which suits the Phase 2 standard work. They then chose separate spec files linked from the plan,
+after the progressive-disclosure trade-off was laid out. What counts as "big enough" belongs in the Phase 2 `/grill-me`. Roadmap → epic → ticket is a natural next
 idea to name when it comes up.
