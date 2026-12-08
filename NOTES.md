@@ -25,7 +25,11 @@
   sensitivity in passing during Phase 2/3 work, not as a new lesson.
 - 2026-12-08: owner asked for links to open in Chrome, not inside the app. Open them with
   `Start-Process chrome "<url>"` when sharing lesson links.
-- Next lesson (Lesson 3): the grill → spec → tickets → build → handoff loop.
+- Lesson 3 (`lessons/0003-the-project-loop.html`, built 2026-12-08): the grill → spec → tickets →
+  build → handoff loop, mapped to our house files (`DESIGN-PLAN.md` = spec, `HANDOFF.md` = handoff).
+  Its "try it for real" task is `/grill-me` on the Phase 2 start-up checklist. Not taken yet: add a
+  learning record once the owner has done it.
+- Candidate Lesson 4: slimming `AGENTS.md` with Matt's rules (the Phase 1 exercise).
 - Matt's `/teach`, `/grill-me` and `/handoff` can only be started by the owner typing them
   (`disable-model-invocation: true`), so suggest them rather than waiting for an agent to run them.
 

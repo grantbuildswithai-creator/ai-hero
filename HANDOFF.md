@@ -19,15 +19,18 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
   then `git push`, then `Remove-Item Env:GH_TOKEN`), or run `gh-use ai` first (switches every terminal).
 
 ## Next steps
-1. Owner types `/teach` to start Lesson 3: the grill → spec → tickets → build → handoff loop.
-2. Owner checks `MISSION.md` ("Out of scope" was guessed).
-3. Finish Phase 1: slim `AGENTS.md` per Matt's rules (an exercise). Then Phase 2 (house standard).
+1. Owner takes Lesson 3 (`lessons/0003-the-project-loop.html`); the agent writes a learning record from it.
+2. Owner types `/grill-me` on the Phase 2 start-up checklist (Lesson 3's "try it for real" task).
+3. Owner checks `MISSION.md` ("Out of scope" was guessed).
+4. Finish Phase 1: slim `AGENTS.md` per Matt's rules (an exercise). Then Phase 2 (house standard).
    Phase 3 cleanup happens in the owner's private cleanup repo, not here.
 
 ## Session log
 ### 2026-12-08, second session (Claude Code)
 - Owner took Lessons 1 (5/5) and 2 (3/5, reviewed, moved on). Wrote `learning-records/0003`.
 - Owner prefers links opened in Chrome; noted in `NOTES.md`.
+- Built Lesson 3 (the project loop) with `/teach`, from Matt's skill files and two free articles. Added
+  10 glossary terms; linked it from the home page and Lesson 2. Tested locally against the NOTES checklist: all pass.
 
 ### 2026-12-08 (Claude Code)
 - Researched Matt Pocock's AI Hero material and Meta's Muse. Set up the learning workspace, Lesson 1,

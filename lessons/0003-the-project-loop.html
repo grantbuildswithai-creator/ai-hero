@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: The project loop</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+<header class="lesson-head">
+  <div class="kicker">AI hero · Lesson 3 · about 12 minutes</div>
+  <h1>The project loop: grill, spec, tickets, build, handoff</h1>
+  <p class="note">Five steps that stop an agent from racing ahead and building the wrong thing. Each
+  step leaves a file behind, so the next session (or the next agent) can carry on.</p>
+</header>
+
+<div class="win"><strong>Your win today:</strong> you'll be able to name the five steps in order, say
+what each one leaves behind, and spot which step got skipped when a project goes wrong.</div>
+
+<h2>1. Why agents need a loop</h2>
+<p>Left alone, an agent jumps to a plan, then to code, before you and it agree on the problem. Matt
+calls it "outrunning your headlights": large chunks of work built on guesses nobody has
+checked.<a class="cite" href="https://www.aihero.dev/tracer-bullets">[Matt]</a> The loop slows the
+start down and speeds the rest up.</p>
+<p>It also builds on <a href="0001-what-your-agent-sees.html">Lesson 1</a>: an agent forgets
+everything when its session ends, so <strong>every step writes its result into a file</strong>.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 640 200" role="img" aria-label="Five steps in a loop: grill leaves decisions, spec leaves the plan document, tickets leave small tasks, build leaves tested work, handoff leaves HANDOFF.md, which feeds the next grill.">
+  <style>
+    .b{fill:none;stroke:currentColor;stroke-width:1.2} .t{font:15px Georgia,serif;fill:currentColor}
+    .s{font:11.5px Georgia,serif;fill:currentColor;opacity:.75} .f{fill:#a63d2a22;stroke:#a63d2a;stroke-width:1.4}
+    .a{stroke:currentColor;stroke-width:1.2;fill:none;marker-end:url(#h3)}
+  </style>
+  <defs><marker id="h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+  <rect class="b" x="10"  y="30" width="100" height="56" rx="6"/><text class="t" x="60"  y="64" text-anchor="middle">1 Grill</text>
+  <rect class="b" x="140" y="30" width="100" height="56" rx="6"/><text class="t" x="190" y="64" text-anchor="middle">2 Spec</text>
+  <rect class="b" x="270" y="30" width="100" height="56" rx="6"/><text class="t" x="320" y="64" text-anchor="middle">3 Tickets</text>
+  <rect class="b" x="400" y="30" width="100" height="56" rx="6"/><text class="t" x="450" y="64" text-anchor="middle">4 Build</text>
+  <rect class="f" x="530" y="30" width="100" height="56" rx="6"/><text class="t" x="580" y="64" text-anchor="middle">5 Handoff</text>
+  <path class="a" d="M110 58 L137 58"/><path class="a" d="M240 58 L267 58"/>
+  <path class="a" d="M370 58 L397 58"/><path class="a" d="M500 58 L527 58"/>
+  <text class="s" x="60"  y="108" text-anchor="middle">decisions</text>
+  <text class="s" x="190" y="108" text-anchor="middle">the plan doc</text>
+  <text class="s" x="320" y="108" text-anchor="middle">small tasks</text>
+  <text class="s" x="450" y="108" text-anchor="middle">tested work</text>
+  <text class="s" x="580" y="108" text-anchor="middle">HANDOFF.md</text>
+  <path class="a" d="M580 120 L580 160 L60 160 L60 123"/>
+  <text class="s" x="320" y="185" text-anchor="middle">The next session starts by reading the handoff, then loops again.</text>
+</svg>
+<figcaption>Each step's output (in grey) is the input to the next one.</figcaption>
+</figure>
+
+<h2>2. The five steps</h2>
+<table>
+  <tr><th>Step</th><th>What happens</th><th>Matt's command</th></tr>
+  <tr><td><strong>1. Grill</strong></td>
+      <td>The agent interviews you, a round of numbered questions at a time, each with its recommended
+      answer. Facts (what's in the repo, which account) it looks up itself. <em>Decisions</em> are
+      yours. It stops when nothing is left assumed.<a class="cite" href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">[skill]</a></td>
+      <td><code>/grill-me</code></td></tr>
+  <tr><td><strong>2. Spec</strong></td>
+      <td>The agent writes down the destination: the problem, the solution, <span class="term">user
+      stories</span> ("As a ___, I want ___, so that ___"), and what's out of scope. No new
+      questions: it only records what the grill settled.<a class="cite" href="https://www.aihero.dev/5-agent-skills-i-use-every-day">[Matt]</a></td>
+      <td><code>/to-spec</code></td></tr>
+  <tr><td><strong>3. Tickets</strong></td>
+      <td>The spec is cut into small <span class="term">tickets</span>, each one a
+      <span class="term">vertical slice</span> (section 3), each saying what it's
+      <span class="term">blocked by</span>: which tickets must finish first.</td>
+      <td><code>/to-tickets</code></td></tr>
+  <tr><td><strong>4. Build</strong></td>
+      <td>One ticket at a time, each one checked by a test before the next one starts. Ideally each
+      ticket gets a fresh session, so the context window stays small.<a class="cite" href="https://www.aihero.dev/tracer-bullets">[Matt]</a></td>
+      <td><code>/tdd</code></td></tr>
+  <tr><td><strong>5. Handoff</strong></td>
+      <td>Before the session ends, the agent writes down where things stand and what's next.</td>
+      <td><code>/handoff</code></td></tr>
+</table>
+<p>A <span class="term">slash command</span> is a word you type starting with <code>/</code> to run a
+skill. Matt set <code>/grill-me</code>, <code>/to-spec</code>, <code>/to-tickets</code> and
+<code>/handoff</code> so that only <em>you</em> can start them. The agent can't start them on its own.</p>
+
+<h2>3. Slices: build thin and all the way through</h2>
+<p>Agents like to build in <span class="term">horizontal slices</span>: one whole layer at a time,
+with nothing that runs until the very end. A <span class="term">tracer bullet</span> is the opposite:
+a thin <em>vertical</em> slice that goes all the way through and works on its own, so you see straight
+away whether you're on target. The name comes from the book <em>The Pragmatic Programmer</em>: a
+tracer bullet glows, so you can see where you're hitting and adjust.<a class="cite" href="https://www.aihero.dev/tracer-bullets">[Matt]</a></p>
+<p>An example from your own plan: Phase 5's <strong>repo health check</strong>.</p>
+<table>
+  <tr><th>Horizontal (risky)</th><th>Vertical (tracer bullet)</th></tr>
+  <tr><td>Ticket 1: write all twenty checks.<br>Ticket 2: design the report.<br>Ticket 3: run it on
+      every repo. You find a mistake in week three.</td>
+      <td>Ticket 1: <em>one</em> check ("is it on the right GitHub account?"), run on every repo, with a
+      real report. Ticket 2: add the next check. Each ticket works on its own.</td></tr>
+</table>
+
+<h2>4. You've already been doing this</h2>
+<p>This course project followed the loop, roughly:</p>
+<table>
+  <tr><th>Step</th><th>In this project</th></tr>
+  <tr><td>Grill</td><td>The first session's questions about your agents, accounts and goals</td></tr>
+  <tr><td>Spec</td><td><code>DESIGN-PLAN.md</code>: goal, risks, and what "done" means</td></tr>
+  <tr><td>Tickets</td><td>The phases and their steps (bigger than real tickets)</td></tr>
+  <tr><td>Build</td><td>Lessons, the website, the two standards, each tested before moving on</td></tr>
+  <tr><td>Handoff</td><td><code>HANDOFF.md</code>, which this session read first</td></tr>
+</table>
+
+<div class="known">
+  <p><strong>Known</strong> (read today in Matt's skill files): <code>/to-spec</code> and
+  <code>/to-tickets</code> publish to an <span class="term">issue tracker</span>, a to-do list for a
+  project such as GitHub Issues, and they need a one-time <code>/setup-matt-pocock-skills</code>
+  first. We haven't run that. Matt's <code>/handoff</code> saves its note in a temporary folder, not
+  in the repo.<br>
+  <strong>Our house rule:</strong> the plan lives in <code>DESIGN-PLAN.md</code> and the handoff in
+  <code>HANDOFF.md</code>, both inside the repo, so every agent on every machine finds them (Lesson 1).
+  Same loop; the files sit in a different place.</p>
+</div>
+
+<h2>Check yourself</h2>
+<div class="quiz-q" data-answer="c">
+  <p class="prompt">1. Why grill before the agent writes any plan?</p>
+  <button data-choice="a">To lengthen the written plan.</button>
+  <button data-choice="b">To test the agent's knowledge.</button>
+  <button data-choice="c">To settle every decision first.</button>
+  <p class="why">Agents jump to a plan before both sides understand the problem. The grill makes
+  that conversation happen first, so the plan is built on decisions, not guesses.</p>
+</div>
+<div class="quiz-q" data-answer="a">
+  <p class="prompt">2. During a grill, who looks up a fact like "which branch is this repo on?"</p>
+  <button data-choice="a">The agent finds facts itself.</button>
+  <button data-choice="b">You look them up first.</button>
+  <button data-choice="c">Nobody; facts get skipped entirely.</button>
+  <p class="why">In Matt's grilling skill, finding facts is the agent's job. Only the decisions are
+  put to you.</p>
+</div>
+<div class="quiz-q" data-answer="b">
+  <p class="prompt">3. What does the spec step do that the grill doesn't?</p>
+  <button data-choice="a">It asks you more questions.</button>
+  <button data-choice="b">It writes the destination down.</button>
+  <button data-choice="c">It builds the first feature.</button>
+  <p class="why">The spec asks nothing new. It records what the grill settled (problem, solution,
+  user stories, out of scope) so it survives the session.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="prompt">4. You're building a repo health check. Which first ticket is a vertical slice?</p>
+  <button data-choice="a">Write all twenty checks, then run.</button>
+  <button data-choice="b">Design the full report layout first.</button>
+  <button data-choice="c">One check, all repos, real report.</button>
+  <p class="why">A vertical slice works end to end on its own, so you find mistakes early. The other
+  two are horizontal: nothing runs until much later.</p>
+</div>
+<div class="quiz-q" data-answer="a">
+  <p class="prompt">5. A session ends halfway through a ticket. What must exist before you close it?</p>
+  <button data-choice="a">An updated handoff in the repo.</button>
+  <button data-choice="b">A long chat you can scroll.</button>
+  <button data-choice="c">A new branch for every idea.</button>
+  <p class="why">The chat is wiped when the session ends (Lesson 1). The handoff is how the next
+  session knows where the ticket stands.</p>
+</div>
+<p id="quiz-score"></p>
+
+<h2>Recall it (best done tomorrow)</h2>
+<div class="reveal">
+  <p>Without scrolling up: name the five steps in order, and what each one leaves behind.</p>
+  <button class="reveal-btn">Show answer</button>
+  <div class="reveal-body">Grill → decisions. Spec → the plan document. Tickets → small vertical
+  slices, each with its blockers. Build → tested work, one ticket at a time. Handoff → an up-to-date
+  <code>HANDOFF.md</code> for the next session.</div>
+</div>
+
+<div class="task">
+  <h3>Try it for real (your next project step)</h3>
+  <p>The next item in your plan is Phase 2: the <strong>start-up checklist</strong> for new projects.
+  Use the loop's first step on it:</p>
+  <ol>
+    <li>Type <code>/grill-me</code>, then: <em>"Grill me on the Phase 2 start-up checklist in
+      DESIGN-PLAN.md."</em></li>
+    <li>Answer each round. Saying "yes" accepts the agent's recommended answer.</li>
+    <li>When it's done, ask the agent to update <code>DESIGN-PLAN.md</code> with what you decided.
+      That's the spec step, our way.</li>
+  </ol>
+</div>
+
+<p><strong>Read next (primary source):</strong>
+<a href="https://www.aihero.dev/5-agent-skills-i-use-every-day">Matt Pocock, "5 Agent Skills I Use
+Every Day"</a>. Then, if you have five more minutes,
+<a href="https://www.aihero.dev/tracer-bullets">"Tracer Bullets"</a>. Both are free.</p>
+
+<div class="ask">Anything unclear? <strong>Ask your agent follow-up questions.</strong> It's your
+teacher here. Try: "What's a user story for my repo health check?", or "Split Phase 2 into vertical
+slices for me."</div>
+
+<footer class="lesson-foot">
+  Terms used: grill, spec, user story, ticket, blocked by, vertical slice, horizontal slice, tracer
+  bullet, slash command, issue tracker. See the <a href="../reference/glossary.html">glossary</a>.<br>
+  Previous: <a href="0002-file-names-and-capitals.html">Lesson 2: Why <code>HANDOFF.md</code> and
+  <code>handoff.md</code> can be two files</a>.
+</footer>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
