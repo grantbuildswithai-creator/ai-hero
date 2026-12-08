@@ -63,6 +63,9 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 - Fact-checked the book behind the owner's second course against Anthropic's official docs:
   self-published, recommends retired models, describes settings that don't exist, no real examples.
   **The owner stopped that course.** Recorded in `AGENTS.md`, `DESIGN-PLAN.md` and the lab's own repo.
+- Owner decided skills must be **pan-agent** (open-spec fields only, no Claude-only features), after a
+  vetting check found most of Matt's skills use a Claude Code-only setting. The rule went to the
+  `agent-standards` v0 Idea Inbox.
 - Lesson idea: "How to vet a course or book" (five checks: who wrote it, dated with versions, real
   examples, matches the official docs, uses the standard names).
 
