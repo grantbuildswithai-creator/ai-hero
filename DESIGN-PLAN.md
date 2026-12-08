@@ -61,7 +61,7 @@ Not verified: the crash course price and full lesson list, and whether every ski
 - Exercise: slim our own `AGENTS.md` using Matt's rules.
 - Crash course: on hold (owner's decision, 2026-12-08).
 
-### Phase 1b: Public course website (2026-12-08)
+### Phase 1b: Public course website (DONE 2026-12-08, live at https://grantbuildswithai.com/ai-hero/)
 - Moved to the brand account as a **public** repo, published with **GitHub Pages** (free hosting
   from a public repo).
 - Private details were moved out before the first push; history starts clean; commits use GitHub's noreply email.

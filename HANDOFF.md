@@ -10,7 +10,13 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 - Matt's skills (`mattpocock-skills` v1.3.1) are installed for Claude Code. `/teach`, `/grill-me`
   and `/handoff` can only be started by the owner typing them.
 - File-naming standard adopted (`docs/standards/file-naming.md`).
-- **Phase 1b:** moved to the brand account as a public repo with a GitHub Pages website (status below).
+- **Phase 1b done:** public repo `grantbuildswithai-creator/ai-hero`, website live at
+  https://grantbuildswithai.com/ai-hero/ (GitHub Pages, from `main` at the repo root). Checked 2026-12-08:
+  every page and asset returns 200, the live files match the repo, and no private details are on the pages.
+  Not yet clicked through in a browser on the live site. The quizzes were tested locally.
+- **Pushing here:** the owner's default GitHub login is the personal account, so push with the brand
+  login for that one command (PowerShell: `$env:GH_TOKEN = gh auth token --user grantbuildswithai-creator`,
+  then `git push`, then `Remove-Item Env:GH_TOKEN`), or run `gh-use ai` first (switches every terminal).
 
 ## Next steps
 1. Owner takes Lessons 1 and 2 on the website. Then the agent writes learning record 0002 from how it went.
