@@ -18,6 +18,21 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
   login for that one command (PowerShell: `$env:GH_TOKEN = gh auth token --user grantbuildswithai-creator`,
   then `git push`, then `Remove-Item Env:GH_TOKEN`), or run `gh-use ai` first (switches every terminal).
 
+## Paused: Phase 2 start-up checklist grill (2026-12-08)
+The owner may move the house standard to a separate **private** repo (named in the private cleanup
+repo, not here). Don't edit `GLOBAL.md`, `DESIGN-PLAN.md` or `docs/standards/` for these until the
+owner says where the standard lives.
+- **Settled:** public projects on the brand account, private on the personal account (update the global
+  rules file to match); every project lives in a `code` parent folder; folder name = repo name exactly;
+  a chunk gets its own spec when it takes more than one session; every project gets a Drive folder
+  holding at least `DESIGN-PLAN.md` as a Google Doc for the owner to review.
+- **Open:** grow the standard tracer-bullet style (few rules, one real repo, then expand)?; first
+  trial repo (proposed: `ai-hero`)?; earlier standards notes on the owner's desktop (being pushed to
+  the new repo); repo file is the original and the Google Doc a copy refreshed each session?; Drive
+  folder named exactly like the repo, inside the "Claude" folder?
+- **Also open:** this public course can't link to a private repo. Decide whether the existing
+  `docs/standards/` (file naming, line endings) stay here or move.
+
 ## Next steps
 1. Owner takes Lesson 3 (`lessons/0003-the-project-loop.html`); the agent writes a learning record from it.
 2. Owner types `/grill-me` on the Phase 2 start-up checklist (Lesson 3's "try it for real" task).
