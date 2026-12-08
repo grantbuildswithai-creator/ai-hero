@@ -19,6 +19,8 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
   login for that one command (PowerShell: `$env:GH_TOKEN = gh auth token --user grantbuildswithai-creator`,
   then `git push`, then `Remove-Item Env:GH_TOKEN`), or run `gh-use ai` first (switches every terminal).
 - Owner prefers web links opened in Chrome: `Start-Process chrome "<url>"`.
+- **This is the owner's main course** (2026-12-08). Their second course, based on a self-published
+  Claude Code book, is stopped (see the session log). Its practice app is kept in its own repo.
 
 ## How this repo relates to `agent-standards` (decided 2026-12-08)
 - The house standard (Phase 2) and the portable rules and skills (Phase 4) now live in the owner's
@@ -53,6 +55,17 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 - Moved `docs/standards/` (`file-naming.md`, `line-endings.md`) to `grantindo74-arch/agent-standards`, and updated `DESIGN-PLAN.md`, `AGENTS.md`, `index.html`, `lessons/0002-file-names-and-capitals.html`, `README.md`, and `RESOURCES.md` to point to `agent-standards`.
 - **Tested vs. untested:** Verified local LF line endings (`git ls-files --eol`), zero leftover old standards links, and privacy grep clean. Untested: live GitHub Pages redeploy and browser click-through of updated links in `index.html` and Lesson 2.
 - Pushed `agent-standards` to `origin/main`; `ai-hero` commits are local-only, paused at Gate 5 awaiting explicit owner OK before pushing to live GitHub Pages.
+
+### 2026-12-08, late (Claude Code)
+- Researched other courses and resources for working with AI agents (answer given in chat; not yet
+  added to `RESOURCES.md`). Picks: Simon Willison's *Agentic Engineering Patterns*, Anthropic
+  Academy, GitHub Skills, MIT Missing Semester, Google's Antigravity codelab.
+- Fact-checked the book behind the owner's second course against Anthropic's official docs:
+  self-published, recommends retired models, describes settings that don't exist, no real examples.
+  **The owner stopped that course.** Recorded in `AGENTS.md`, `DESIGN-PLAN.md` and the lab's own repo.
+- Lesson idea: "How to vet a course or book" (five checks: who wrote it, dated with versions, real
+  examples, matches the official docs, uses the standard names).
+
 ### 2026-12-08, third session (Claude Code)
 - Owner took Lesson 3: 5/5. Learning record 0004: chose "big plan per project + a spec per chunk",
   with specs as separate files in `docs/specs/`. Recorded in `DESIGN-PLAN.md` and `AGENTS.md`.

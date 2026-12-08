@@ -158,5 +158,7 @@ Meta's separate coding agent, **Muse Code** (beta), is a different product
 - **Moved `docs/standards/` (`file-naming.md`, `line-endings.md`) to `grantindo74-arch/agent-standards`** (`docs/standards/`).
 
 ## Open questions for the owner
-1. How this course relates to the owner's earlier private learning lab. Recommended: this repo is
-   the course and the standards; the other is a practice project that follows them.
+1. **Settled 2026-12-08:** how this course relates to the owner's earlier private learning lab. The
+   lab followed a self-published book that a fact-check found unreliable, so the owner stopped that
+   course: this is now the main course. The lab's app is kept; whether to keep building it as a
+   practice project is still open.

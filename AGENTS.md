@@ -79,6 +79,9 @@ Commits use the brand account's GitHub "noreply" email (set in this repo's local
 - **2026-12-08:** Planning levels: one big plan per project (`DESIGN-PLAN.md`) plus a smaller spec for
   each big chunk (grill → spec → tickets). Specs are separate files in `docs/specs/`, linked from
   `DESIGN-PLAN.md`.
+- **2026-12-08:** The owner stopped a second course they were taking (a self-published Claude Code
+  book) after a fact-check against Anthropic's official docs found it out of date and unreliable.
+  This is now the owner's main course. Tool how-tos come from official docs.
 - **2026-12-13:** Confirmed `MISSION.md` out-of-scope items, updated `DESIGN-PLAN.md` to point Phases 2,
   4 and 5 to `grantindo74-arch/agent-standards`, and moved `docs/standards/` (`file-naming.md`,
   `line-endings.md`) into `agent-standards`.
