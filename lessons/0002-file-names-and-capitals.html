@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Why HANDOFF.md and handoff.md can be two files</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+<header class="lesson-head">
+  <div class="kicker">AI hero · Lesson 2 · about 12 minutes</div>
+  <h1>Why <code>HANDOFF.md</code> and <code>handoff.md</code> can be two files</h1>
+  <p class="note">Capital letters matter on some computers and not on others. That one fact explains
+  a real mess in one of your repos, and why your file-naming standard exists.</p>
+</header>
+
+<div class="win"><strong>Your win today:</strong> you'll be able to explain why a repo can hold two
+handoff files that your laptop can't, spot that trap in your own repos, and tell a written standard
+from a convention from a rule we made up ourselves.</div>
+
+<h2>1. Some computers care about capitals, some don't</h2>
+<p>Every computer has a <span class="term">file system</span>: the part of the operating system that
+stores files and finds them by name. File systems disagree about one thing: whether capital
+letters count.</p>
+<ul>
+  <li><span class="term">Case-sensitive</span>: capitals count. <code>HANDOFF.md</code> and
+  <code>handoff.md</code> are two different files. Linux works this way.<a class="cite" href="https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity">[Microsoft]</a></li>
+  <li><span class="term">Case-insensitive</span>: capitals are ignored when looking a name up, so
+  those two names point to the same file. Windows works this way. Microsoft's own example says
+  <code>FOO.txt</code> and <code>foo.txt</code> "will be treated as equivalent files".<a class="cite" href="https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity">[Microsoft]</a></li>
+</ul>
+<p>Git, the tool that tracks your repo's history, stores every name exactly as typed, capitals
+included, and GitHub stores what git sends it. When git runs on Windows it switches on a
+workaround setting called <code>core.ignoreCase</code>.<a class="cite" href="https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreignoreCase">[git docs]</a>
+This repo has it set to <code>true</code> (checked today).</p>
+<table>
+  <tr><th>Where</th><th>Capitals count?</th><th><code>HANDOFF.md</code> + <code>handoff.md</code></th></tr>
+  <tr><td>Your Windows laptop and desktop</td><td>No (case-insensitive)</td><td>One file</td></tr>
+  <tr><td>The droplet and the GCP VM (Linux)</td><td>Yes (case-sensitive)</td><td>Two files</td></tr>
+  <tr><td>Git and GitHub</td><td>Yes (names stored exactly)</td><td>Two files</td></tr>
+</table>
+
+<h2>2. A real example: <code>example-repo</code></h2>
+<p>On GitHub, one of your real repos (we'll call it <code>example-repo</code>) has both files side by side.
+I checked today, read-only, with the GitHub command-line tool:</p>
+<table>
+  <tr><th>File</th><th>Last changed</th><th>Size</th></tr>
+  <tr><td><code>HANDOFF.md</code></td><td>6 December, in a commit called "Standardize repo to global agent rules"</td><td>4.8 KB</td></tr>
+  <tr><td><code>handoff.md</code></td><td>8 December, with the newest notes</td><td>9.9 KB</td></tr>
+</table>
+<p>So that project has <strong>two handoff notes that disagree</strong>. An agent that reads
+<code>HANDOFF.md</code>, the name your standard says to use, gets a status that's two days out of
+date. That's drift, caused by one capital letter.</p>
+
+<h3>What your laptop does with it</h3>
+<p>I <span class="term">cloned</span> the repo (copied it from GitHub, with its history) into a
+temporary folder on your laptop, changed nothing, and git printed this:</p>
+<pre><code>warning: the following paths have collided (e.g. case-sensitive paths
+on a case-insensitive filesystem) and only one from the same
+colliding group is in the working tree:
+
+  'HANDOFF.md'
+  'handoff.md'</code></pre>
+<p>The <span class="term">working tree</span> is the files you can actually see in the folder.
+Windows had room for only one of the two names, so git put <code>handoff.md</code> there and left
+<code>HANDOFF.md</code> out. Then <code>git status</code>, the command that lists what has changed,
+reported <code>M HANDOFF.md</code> ("modified"), even though nothing had been touched. Git asked for
+<code>HANDOFF.md</code>, Windows handed it <code>handoff.md</code>, and the contents didn't match.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 640 250" role="img" aria-label="On GitHub and Linux the repo holds two files, HANDOFF.md and handoff.md. Cloned to Windows, only handoff.md fits, HANDOFF.md is hidden, and git status reports HANDOFF.md as modified.">
+  <style>
+    .b{fill:none;stroke:currentColor;stroke-width:1.2} .t{font:15px Georgia,serif;fill:currentColor}
+    .s{font:12px Georgia,serif;fill:currentColor;opacity:.75} .m{font:13px Consolas,monospace;fill:currentColor}
+    .f{fill:#a63d2a22;stroke:#a63d2a;stroke-width:1.4} .g{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:4 3;opacity:.5}
+    .a{stroke:currentColor;stroke-width:1.2;fill:none;marker-end:url(#h2)}
+  </style>
+  <defs><marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+  <rect class="b" x="10" y="10" width="260" height="180" rx="6"/>
+  <text class="t" x="140" y="36" text-anchor="middle">GitHub · droplet (Linux)</text>
+  <rect class="f" x="35" y="55" width="210" height="52" rx="5"/>
+  <text class="m" x="140" y="78" text-anchor="middle">HANDOFF.md</text>
+  <text class="s" x="140" y="96" text-anchor="middle">6 Dec · 4.8 KB</text>
+  <rect class="f" x="35" y="120" width="210" height="52" rx="5"/>
+  <text class="m" x="140" y="143" text-anchor="middle">handoff.md</text>
+  <text class="s" x="140" y="161" text-anchor="middle">8 Dec · 9.9 KB</text>
+  <path class="a" d="M275 100 L363 100"/>
+  <text class="s" x="319" y="90" text-anchor="middle">clone</text>
+  <rect class="b" x="370" y="10" width="260" height="180" rx="6"/>
+  <text class="t" x="500" y="36" text-anchor="middle">Your Windows laptop</text>
+  <rect class="f" x="395" y="55" width="210" height="52" rx="5"/>
+  <text class="m" x="500" y="78" text-anchor="middle">handoff.md</text>
+  <text class="s" x="500" y="96" text-anchor="middle">the 8 Dec version</text>
+  <rect class="g" x="395" y="120" width="210" height="52" rx="5"/>
+  <text class="m" x="500" y="143" text-anchor="middle" opacity=".5">HANDOFF.md</text>
+  <text class="s" x="500" y="161" text-anchor="middle">no room: left out</text>
+  <text class="m" x="500" y="218" text-anchor="middle">git status → M HANDOFF.md</text>
+  <text class="s" x="140" y="218" text-anchor="middle">two files, both kept</text>
+</svg>
+<figcaption>Same repo, two kinds of computer. Linux and GitHub keep both files; Windows has room for one.</figcaption>
+</figure>
+
+<p><strong>Why it's dangerous:</strong> commit from that laptop folder and you could overwrite one
+note with the other without meaning to.</p>
+
+<div class="known">
+  <p><strong>Known</strong> (checked today): both files are on GitHub, with the dates and sizes above;
+  the clone warning; the "modified" file straight after cloning.<br>
+  <strong>Guessed</strong> (not checked): how it happened. Most likely an agent on a Linux machine (the
+  droplet, or a cloud agent) created <code>HANDOFF.md</code> without deleting <code>handoff.md</code>,
+  and a later session kept writing to the old name.<br>
+  <strong>The fix, later:</strong> merge the two notes into one <code>HANDOFF.md</code> and delete
+  <code>handoff.md</code> with git. That's Phase 3, one repo at a time, with your OK. We're not
+  touching it today.</p>
+</div>
+
+<h2>3. The rule that prevents it</h2>
+<p>This is why your <a href="https://github.com/grantbuildswithai-creator/ai-hero/blob/main/docs/standards/file-naming.md">file-naming standard</a> exists. In short:</p>
+<ol>
+  <li><strong>Root "about this project" files are UPPERCASE</strong>, with a lowercase
+  <code>.md</code>: <code>README.md</code>, <code>AGENTS.md</code>, <code>HANDOFF.md</code>.</li>
+  <li><strong>Everything else is lowercase-kebab-case.</strong> <span class="term">Kebab-case</span>
+  means lowercase words joined by hyphens, like words on a skewer:
+  <code>lessons/0002-file-names-and-capitals.html</code>.</li>
+  <li><strong>Skills:</strong> the folder is kebab-case and the file is exactly <code>SKILL.md</code>.</li>
+  <li><strong>Never keep two files whose names differ only in capitals.</strong></li>
+</ol>
+<p>Renaming on Windows has one trick. To change only the capitals, go through a temporary name in two
+steps, because Windows thinks the old and new names are the same file. That's how this repo's
+<code>handoff.md</code> became <code>HANDOFF.md</code>:</p>
+<pre><code>git mv handoff.md tmp.md
+git mv tmp.md HANDOFF.md</code></pre>
+
+<h2>4. Written standard, convention, or our own choice?</h2>
+<p>Not every rule in that standard has the same weight. It's worth learning to tell three kinds apart:</p>
+<table>
+  <tr><th>Kind</th><th>What it means</th><th>Examples</th><th>Break it and…</th></tr>
+  <tr><td><span class="term">Written standard</span></td>
+      <td>An official body or tool maker wrote it down, and tools look for that exact name.</td>
+      <td><code>README.md</code><a class="cite" href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">[GitHub Docs]</a>,
+          <code>CONTRIBUTING.md</code>, <code>SECURITY.md</code><a class="cite" href="https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file">[GitHub Docs]</a>;
+          <code>CHANGELOG.md</code><a class="cite" href="https://keepachangelog.com/en/1.1.0/">[Keep a Changelog]</a>;
+          <code>AGENTS.md</code>, looked after by the Linux Foundation's Agentic AI Foundation<a class="cite" href="https://agents.md/">[agents.md]</a>;
+          <code>SKILL.md</code><a class="cite" href="https://agentskills.io/specification">[Agent Skills spec]</a></td>
+      <td>tools may not find the file.</td></tr>
+  <tr><td><span class="term">Convention</span></td>
+      <td>Most projects do it, but no official rule requires it.</td>
+      <td>Capitals for root docs, so they stand out; lowercase-kebab-case for everything else;
+          numbered records like <code>0001-use-sqlite.md</code><a class="cite" href="https://github.com/npryce/adr-tools">[adr-tools]</a>.
+          Matt's own <code>/teach</code> skill names lessons <code>0001-dash-case-name.html</code><a class="cite" href="https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md">[Matt]</a></td>
+      <td>nothing breaks, but people and agents find things harder.</td></tr>
+  <tr><td><span class="term">House rule</span></td>
+      <td>No standard exists, so we pick one and label it as ours.</td>
+      <td><code>DESIGN-PLAN.md</code>, <code>HANDOFF.md</code>, hyphens in multi-word house names</td>
+      <td>only our own consistency suffers.</td></tr>
+</table>
+<p>This is your guiding principle in action: <strong>use a written standard where one exists, then
+convention, and only then invent a house rule, labelled as ours.</strong> A habit worth building: when
+any agent (me included) states a rule, ask "is that a standard, a convention, or someone's choice?"</p>
+
+<h2>Sort these (1 minute)</h2>
+<div class="reveal">
+  <p>For each name, decide: written standard, convention, or house rule? Say it out loud before you look.</p>
+  <ol>
+    <li><code>README.md</code></li>
+    <li><code>HANDOFF.md</code></li>
+    <li><code>SKILL.md</code></li>
+    <li><code>lessons/0002-file-names-and-capitals.html</code></li>
+    <li><code>CHANGELOG.md</code></li>
+    <li><code>DESIGN-PLAN.md</code></li>
+  </ol>
+  <button class="reveal-btn">Show answer</button>
+  <div class="reveal-body">
+    <ol>
+      <li>Written standard: GitHub shows it automatically.</li>
+      <li>House rule: the name is ours. Its capitals follow convention.</li>
+      <li>Written standard: the Agent Skills spec requires exactly this name.</li>
+      <li>Convention: a numbered, lowercase-kebab-case file inside a folder.</li>
+      <li>Written standard: Keep a Changelog names it.</li>
+      <li>House rule: no industry name exists for a design plan.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>Check yourself</h2>
+<div class="quiz-q" data-answer="a">
+  <p class="prompt">1. On your Windows laptop, can <code>HANDOFF.md</code> and <code>handoff.md</code> sit side by side in one folder?</p>
+  <button data-choice="a">No. Windows treats them as one.</button>
+  <button data-choice="b">Yes. Windows keeps both names apart.</button>
+  <button data-choice="c">Only after Git for Windows installs.</button>
+  <p class="why">Windows is case-insensitive: it ignores capitals when it looks a name up, so both
+  names point to the same file.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="prompt">2. On GitHub, or on your Linux droplet, what are <code>HANDOFF.md</code> and <code>handoff.md</code>?</p>
+  <button data-choice="a">One file shown under two names.</button>
+  <button data-choice="b">A sync conflict GitHub will fix.</button>
+  <button data-choice="c">Two separate files that can differ.</button>
+  <p class="why">Linux and git are case-sensitive, so the names are different and so are the files.
+  In <code>example-repo</code> they really do differ: 6 December versus 8 December.</p>
+</div>
+<div class="quiz-q" data-answer="b">
+  <p class="prompt">3. You clone <code>example-repo</code> to your laptop and change nothing. Why does git already say <code>HANDOFF.md</code> is modified?</p>
+  <button data-choice="a">GitHub edited it during the download.</button>
+  <button data-choice="b">Both files are squeezed into one.</button>
+  <button data-choice="c">The clone stopped before it finished.</button>
+  <p class="why">Windows has room for one of the two names. Git asks for <code>HANDOFF.md</code>, gets
+  <code>handoff.md</code>'s contents, and sees a difference.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="prompt">4. Which name is fixed by a written standard, so it must be spelled exactly?</p>
+  <button data-choice="a">DESIGN-PLAN.md</button>
+  <button data-choice="b">HANDOFF.md</button>
+  <button data-choice="c">SKILL.md</button>
+  <p class="why">The Agent Skills spec requires a file named <code>SKILL.md</code>. The other two are
+  our house names: no industry standard exists for them.</p>
+</div>
+<div class="quiz-q" data-answer="a">
+  <p class="prompt">5. "Root docs in capitals, everything else in lowercase-kebab-case." What kind of rule is that?</p>
+  <button data-choice="a">A widely followed convention.</button>
+  <button data-choice="b">A rule GitHub enforces.</button>
+  <button data-choice="c">A Windows system requirement.</button>
+  <p class="why">No tool requires it, but most projects do it so root docs stand out. Our standard
+  adopts it, then adds our house names in the same pattern.</p>
+</div>
+<p id="quiz-score"></p>
+
+<h2>Recall it (best done tomorrow)</h2>
+<div class="reveal">
+  <p>Without scrolling up: why can a repo on GitHub hold two handoff files that your laptop can't, and
+  what does your standard say to do about it?</p>
+  <button class="reveal-btn">Show answer</button>
+  <div class="reveal-body">Git, GitHub and Linux are case-sensitive, so <code>HANDOFF.md</code> and
+  <code>handoff.md</code> are two files there. Windows is case-insensitive, so it can only hold one of
+  them. The standard says to use <code>HANDOFF.md</code> and never keep two names that differ only in
+  capitals.</div>
+</div>
+
+<div class="task">
+  <h3>Try it for real (3 minutes)</h3>
+  <ol>
+    <li>On your Windows computer, in any folder, make a text file called <code>test.txt</code>. Then
+      make another new file and try to rename it <code>TEST.txt</code>. Windows will say a file with
+      that name already exists. That's case-insensitivity. Delete the test files afterwards.</li>
+    <li>Ask your agent: "Do any of my repos have two files whose names differ only in capitals?"
+      Don't fix anything yet. Just notice.</li>
+  </ol>
+</div>
+
+<p><strong>Read next (primary source):</strong>
+<a href="https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity">Microsoft Learn, "Case Sensitivity"</a>.
+It's short, free, and explains the Windows and Linux difference from the people who make Windows.</p>
+
+<div class="ask">Anything unclear? <strong>Ask your agent follow-up questions.</strong> It's your
+teacher here. Try: "Do any of my other repos have two files whose names differ only in capitals?", or
+"What would happen if I opened <code>example-repo</code> on the droplet instead?"</div>
+
+<footer class="lesson-foot">
+  Terms used: file system, case-sensitive, case-insensitive, clone, working tree, kebab-case, written
+  standard, convention, house rule. See the <a href="../reference/glossary.html">glossary</a>.<br>
+  Previous: <a href="0001-what-your-agent-sees.html">Lesson 1: What your agent actually sees</a>.<br>
+  Next: <em>Lesson 3 (not built yet): the grill → spec → tickets → build → handoff loop</em>.
+</footer>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

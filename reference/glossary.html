@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary: AI hero</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+<header class="lesson-head">
+  <div class="kicker">AI hero · Reference</div>
+  <h1>Glossary</h1>
+  <p class="note">One meaning per word. Lessons use these exact definitions. Add each new term
+  here when a lesson introduces it.</p>
+</header>
+<table>
+  <tr><th>Term</th><th>Plain meaning</th><th>First seen</th></tr>
+  <tr><td>Agent</td><td>An AI model given tools, which decides its own next step and when it's done.</td><td><a href="../lessons/0001-what-your-agent-sees.html">L1</a></td></tr>
+  <tr><td>Tool</td><td>An action an agent can take, such as reading a file, running a command or searching the web.</td><td>L1</td></tr>
+  <tr><td>Workflow</td><td>Fixed steps written in advance; the model fills in each step but doesn't choose the path.</td><td>L1</td></tr>
+  <tr><td>Context window</td><td>Everything the agent can see in the current session (messages, replies, files read), up to a hard size limit.</td><td>L1</td></tr>
+  <tr><td>Token</td><td>The unit text is measured in for a model: a small chunk, often a word or part of a word.</td><td>L1</td></tr>
+  <tr><td>Lost in the middle</td><td>In long sessions, the middle of the conversation gets less attention than the start and end.</td><td>L1</td></tr>
+  <tr><td><code>AGENTS.md</code></td><td>A file in the repo with the project's standing rules, read automatically by most agents. Keep it short.</td><td>L1</td></tr>
+  <tr><td><code>CLAUDE.md</code></td><td>Claude Code's version of AGENTS.md. Ours just imports AGENTS.md with <code>@AGENTS.md</code>.</td><td>L1</td></tr>
+  <tr><td>Handoff</td><td>A note that records where the work stands and what's next, so a fresh session or another agent can pick up.</td><td>L1</td></tr>
+  <tr><td>Drift</td><td>When projects slowly stop matching each other, or their own records: different files, branches and accounts.</td><td>L1</td></tr>
+  <tr><td>Repo (repository)</td><td>A project folder whose history git tracks. The copy on GitHub is the "remote".</td><td>Setup</td></tr>
+  <tr><td>Commit</td><td>A saved snapshot of the repo's files, with a message saying what changed.</td><td>Setup</td></tr>
+  <tr><td>Push / pull</td><td>Push sends your commits up to GitHub; pull brings GitHub's commits down to you.</td><td>Setup</td></tr>
+  <tr><td>Skill (<code>SKILL.md</code>)</td><td>A written, reusable procedure an agent can follow, like a recipe card. An open format several agents read.</td><td>Plan</td></tr>
+  <tr><td>File system</td><td>The part of a computer's operating system that stores files and finds them by name.</td><td><a href="../lessons/0002-file-names-and-capitals.html">L2</a></td></tr>
+  <tr><td>Case-sensitive</td><td>Capital letters count, so <code>HANDOFF.md</code> and <code>handoff.md</code> are two different files. Linux, git and GitHub work this way.</td><td>L2</td></tr>
+  <tr><td>Case-insensitive</td><td>Capitals are ignored when looking a name up, so <code>HANDOFF.md</code> and <code>handoff.md</code> are the same file. Windows works this way.</td><td>L2</td></tr>
+  <tr><td>Clone</td><td>Copy a repo from GitHub onto a machine, with its whole history.</td><td>L2</td></tr>
+  <tr><td>Working tree</td><td>The files you can actually see in a repo's folder, as opposed to the history git stores.</td><td>L2</td></tr>
+  <tr><td>Kebab-case</td><td>Lowercase words joined by hyphens, like words on a skewer: <code>check-repos.sh</code>.</td><td>L2</td></tr>
+  <tr><td>Written standard</td><td>A rule an official body or tool maker wrote down, which tools rely on, e.g. <code>README.md</code>, <code>SKILL.md</code>. Follow it exactly.</td><td>L2</td></tr>
+  <tr><td>Convention</td><td>A habit most projects follow, though no official rule requires it, e.g. capitals for root docs.</td><td>L2</td></tr>
+  <tr><td>House rule</td><td>Our own choice, made only where no standard or convention exists, and labelled as ours, e.g. <code>HANDOFF.md</code>.</td><td>L2</td></tr>
+</table>
+</main>
+</body>
+</html>

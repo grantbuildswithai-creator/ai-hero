@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: What your agent actually sees</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+<header class="lesson-head">
+  <div class="kicker">AI hero · Lesson 1 · about 10 minutes</div>
+  <h1>What your agent actually sees</h1>
+  <p class="note">Why every project needs an <code>AGENTS.md</code> and a handoff note, and why
+  that's the cure for drift between Claude, Codex, Antigravity and Muse.</p>
+</header>
+
+<div class="win"><strong>Your win today:</strong> you'll be able to explain why an agent "forgets"
+your project between sessions, and which two files fix that for <em>every</em> agent at once.</div>
+
+<h2>1. An agent is a model that picks its own next step</h2>
+<p>A plain chatbot answers one message at a time. An <span class="term">agent</span> is a language
+model given a set of <span class="term">tools</span> (read a file, run a command, search the web).
+The agent decides which tool to use next and when the job is finished.<a class="cite" href="https://www.aihero.dev/what-is-an-agent">[Matt]</a>
+The opposite is a <span class="term">workflow</span>, where fixed steps are written out in advance and
+the model just fills them in.<a class="cite" href="https://www.anthropic.com/research/building-effective-agents">[Anthropic]</a></p>
+<p>All four of your tools are agents. Claude Code, Codex and Antigravity work inside your project
+folders. Muse works inside your apps and accounts, including your brand GitHub account.</p>
+
+<h2>2. The context window is everything it can see right now</h2>
+<p>While you work, the agent only "sees" what's inside its <span class="term">context window</span>:
+your messages, its replies, and any files it has read in this session. That's measured in
+<span class="term">tokens</span>, small chunks of text, often a word or part of a word.<a class="cite" href="https://platform.claude.com/docs/en/about-claude/glossary">[Anthropic glossary]</a></p>
+<p>Two facts from Matt's article matter for you:<a class="cite" href="https://www.aihero.dev/what-is-the-context-window">[Matt]</a></p>
+<ul>
+  <li>The window has a <strong>hard size limit</strong>, and every message fills it up further.</li>
+  <li>In a long session, things in the <strong>middle get less attention</strong> than the start and
+  the end ("lost in the middle"). Using <em>fewer</em> tokens gives better results, even when the window is big.</li>
+</ul>
+
+<h2>3. When the session ends, the window is wiped</h2>
+<p>Close the session, and that window is gone. Tomorrow's session, or a different agent, starts with
+an <strong>empty</strong> window. It doesn't remember yesterday's decisions, which GitHub account
+you use, or where you left off. Matt puts it simply: agents have no memory, so you give them
+repeatable processes and written context.<a class="cite" href="https://www.aihero.dev/5-agent-skills-i-use-every-day">[Matt]</a></p>
+
+<figure class="figure">
+<svg viewBox="0 0 640 210" role="img" aria-label="Session 1 in Claude ends; its window is wiped; files in the repo carry memory into Session 2 in Codex">
+  <style>
+    .b{fill:none;stroke:currentColor;stroke-width:1.2} .t{font:15px Georgia,serif;fill:currentColor}
+    .s{font:12px Georgia,serif;fill:currentColor;opacity:.7} .f{fill:#a63d2a22;stroke:#a63d2a;stroke-width:1.4}
+    .a{stroke:currentColor;stroke-width:1.2;fill:none;marker-end:url(#h)}
+  </style>
+  <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+  <rect class="b" x="10" y="20" width="170" height="110" rx="6"/>
+  <text class="t" x="95" y="45" text-anchor="middle">Session 1 · Claude</text>
+  <text class="s" x="95" y="70" text-anchor="middle">your messages</text>
+  <text class="s" x="95" y="88" text-anchor="middle">its replies</text>
+  <text class="s" x="95" y="106" text-anchor="middle">files it read</text>
+  <text class="s" x="95" y="155" text-anchor="middle">ends → window wiped</text>
+  <rect class="f" x="235" y="40" width="170" height="80" rx="6"/>
+  <text class="t" x="320" y="70" text-anchor="middle">Files in the repo</text>
+  <text class="s" x="320" y="92" text-anchor="middle">AGENTS.md · HANDOFF.md</text>
+  <rect class="b" x="460" y="20" width="170" height="110" rx="6"/>
+  <text class="t" x="545" y="45" text-anchor="middle">Session 2 · Codex</text>
+  <text class="s" x="545" y="75" text-anchor="middle">starts empty…</text>
+  <text class="s" x="545" y="95" text-anchor="middle">…reads the files first</text>
+  <path class="a" d="M180 80 L232 80"/><path class="a" d="M405 80 L457 80"/>
+  <text class="s" x="320" y="185" text-anchor="middle">The files are the only memory that survives, and every agent can read them.</text>
+</svg>
+<figcaption>Files carry memory across sessions, agents and machines. Chat history doesn't.</figcaption>
+</figure>
+
+<h2>4. So the files are the memory</h2>
+<table>
+  <tr><th>File</th><th>Holds</th><th>Read when</th></tr>
+  <tr><td><code>AGENTS.md</code></td><td>The project's standing rules: what it is and how to work</td>
+      <td>Automatically, at the start of every session, by agents that follow the open standard<a class="cite" href="https://agents.md/">[agents.md]</a></td></tr>
+  <tr><td><code>CLAUDE.md</code></td><td>One line, <code>@AGENTS.md</code>, which pulls the same rules into Claude<a class="cite" href="https://code.claude.com/docs/en/memory">[Claude docs]</a></td>
+      <td>Automatically, by Claude Code</td></tr>
+  <tr><td><code>HANDOFF.md</code></td><td>Where we left off and what's next</td>
+      <td>At the start of a session, because <code>AGENTS.md</code> says to read it</td></tr>
+</table>
+<p>Because these are plain files <em>inside the repo</em>, every agent on every machine reads the same
+thing. <strong>That's how you beat drift:</strong> instead of re-explaining your project to each agent,
+the project explains itself.</p>
+<p>There's one catch, and it links back to section 2. <code>AGENTS.md</code> is loaded into
+<em>every</em> request, so every line costs context. Matt's rule is to keep it tiny and put detail in
+other files it points to.<a class="cite" href="https://www.aihero.dev/a-complete-guide-to-agents-md">[Matt]</a>
+(Ours is currently too long, and slimming it is a later exercise.)</p>
+
+<h2>Check yourself</h2>
+<div class="quiz-q" data-answer="b">
+  <p class="prompt">1. What makes an agent different from a workflow?</p>
+  <button data-choice="a">Code decides each step ahead.</button>
+  <button data-choice="b">The model picks next steps.</button>
+  <button data-choice="c">It answers in one call.</button>
+  <p class="why">An agent chooses its next tool and when to stop. In a workflow, the steps are fixed
+  in advance. A single call is neither.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="prompt">2. Tomorrow you open a fresh session. What does the agent remember from today?</p>
+  <button data-choice="a">Everything we discussed earlier today.</button>
+  <button data-choice="b">The last ten messages only.</button>
+  <button data-choice="c">Only what files tell it.</button>
+  <p class="why">The context window is wiped when a session ends. Only what's written in files
+  (AGENTS.md, HANDOFF.md) carries over.</p>
+</div>
+<div class="quiz-q" data-answer="a">
+  <p class="prompt">3. A session has run for hours. What happens to the middle of it?</p>
+  <button data-choice="a">It gets less attention.</button>
+  <button data-choice="b">It gets saved forever.</button>
+  <button data-choice="c">It gets read twice.</button>
+  <p class="why">"Lost in the middle": the start and end of a long context get the most attention.
+  That's one reason to end long sessions with a handoff and start fresh.</p>
+</div>
+<div class="quiz-q" data-answer="b">
+  <p class="prompt">4. Why should AGENTS.md stay short?</p>
+  <button data-choice="a">Agents charge per file read.</button>
+  <button data-choice="b">It loads into every request.</button>
+  <button data-choice="c">Short files look more professional.</button>
+  <p class="why">AGENTS.md is in context all the time, so every line takes up space and attention on
+  every turn.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="prompt">5. You switch from Claude to Codex mid-project. What keeps them consistent?</p>
+  <button data-choice="a">Logging into the same account.</button>
+  <button data-choice="b">Using the same chat window.</button>
+  <button data-choice="c">Same AGENTS.md and handoff notes.</button>
+  <p class="why">Agents don't share chat history, but they all read the same files in the repo.</p>
+</div>
+<p id="quiz-score"></p>
+
+<h2>Recall it (best done tomorrow)</h2>
+<div class="reveal">
+  <p>Without scrolling up: <em>why</em> does a new agent session need files to understand your project,
+  and which two files do the job?</p>
+  <button class="reveal-btn">Show answer</button>
+  <div class="reveal-body">Each session starts with an empty context window, and nothing from earlier
+  sessions or other agents carries over. <code>AGENTS.md</code> gives the standing rules, and the handoff
+  note says where things stand and what's next.</div>
+</div>
+
+<div class="task">
+  <h3>Try it for real (2 minutes)</h3>
+  <ol>
+    <li>Next time you open <strong>any</strong> agent in a project, start with:
+      <em>"Read AGENTS.md and the handoff file, then tell me where we left off and what's next."</em></li>
+    <li>If the project has no such files (about 11 of your repos don't), notice how much you'd have to
+      re-explain. That's the drift we'll fix in Phase 3.</li>
+  </ol>
+</div>
+
+<p><strong>Read next (primary source):</strong>
+<a href="https://www.aihero.dev/what-is-the-context-window">Matt Pocock, "What Is The Context Window?"</a>.
+It's short and free.</p>
+
+<div class="ask">Anything unclear? <strong>Ask your agent follow-up questions.</strong> It's your
+teacher here. Try: "Explain tokens with an example from my repo", or "What would happen if
+AGENTS.md was 500 lines long?"</div>
+
+<footer class="lesson-foot">
+  Terms used: agent, tool, workflow, context window, token, AGENTS.md, handoff. See the
+  <a href="../reference/glossary.html">glossary</a>.<br>
+  Next: <a href="0002-file-names-and-capitals.html">Lesson 2: Why <code>HANDOFF.md</code> and
+  <code>handoff.md</code> can be two files</a> (the file-naming rule).
+</footer>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+# AGENTS.md
+
+The main instructions for any AI agent working in this repo (Claude, Codex, Gemini,
+Cursor, or any other). The repo is **agent-agnostic**: put every project rule here,
+not in a file that only one tool reads.
+
+## What this project is
+**AI hero**: a non-technical builder learning to run software and IT projects with AI agents,
+using Matt Pocock's AI Hero material. It's also a small **public course website** (GitHub Pages)
+for friends, and the home of the owner's agent-neutral house standards (`docs/standards/`).
+
+## Files in this repo
+| File | Purpose |
+|------|---------|
+| `AGENTS.md` | This file: project rules and how to work. The one source of truth for agents. |
+| `CLAUDE.md` | A short pointer to this file, for Claude Code. Keep project rules out of it. |
+| `DESIGN-PLAN.md` | The plan: goal, steps, tools and costs, risks, and what "done" means and how we test it. |
+| `HANDOFF.md` | Current status and next steps, so the next session or agent can pick up. |
+
+## Start and end of every session
+1. **Start:** read `AGENTS.md`, then `DESIGN-PLAN.md`, then `HANDOFF.md`.
+2. **End:** update `HANDOFF.md` with what was done, which agent did it, the date, and what comes next.
+
+## Who the owner is and how to talk to them
+- The owner isn't a programmer and is building personal projects while learning software and IT.
+- Use plain language, and define each technical term the first time you use it.
+- Teach as you go: name the concept, explain it simply, and point out what's worth learning.
+- When you finish something, give a short report: what changed, which tools you used, and why.
+
+## How to work
+- **Plan before building.** Put the plan in `DESIGN-PLAN.md` and wait for the owner's go-ahead.
+  This repo has **no `setup.md`**: `DESIGN-PLAN.md` takes its place.
+- Write down what "done" means, and how it will be tested, *before* testing.
+- If instructions are unclear, ask. If you need a tool, access, or a manual step from the owner,
+  say so instead of working around it.
+- Once a plan is approved, finish it. When something fails, find out why before retrying.
+- Check facts against real sources (files, docs, web) and say what's known vs assumed and
+  what's tested vs untested.
+- Run commands yourself rather than asking the owner to type them.
+- Follow industry and agent-neutral standards wherever one exists. House standards live in
+  `docs/standards/`; file and folder names follow `docs/standards/file-naming.md`.
+
+## Always ask the owner first
+- Anything that costs money or creates an account.
+- Anything live or public: pushing to GitHub, publishing, posting or sending.
+- Deleting anything that can't be recovered.
+
+## Keep private details out (this repo is PUBLIC)
+`github.com/grantbuildswithai-creator/ai-hero` is public, and its history is too. Never commit:
+- secrets (API keys, tokens, passwords) or email addresses;
+- names of the owner's private repos, machine or server details, IP addresses, or anything about
+  family members;
+- the owner's repo inventory or cleanup notes. Those live in the owner's **private** cleanup repo
+  (ask the owner for it).
+Commits use the brand account's GitHub "noreply" email (set in this repo's local git config).
+
+## Decisions log
+- **2026-12-08:** The repo is agent-agnostic. `AGENTS.md` is the source of truth, and
+  `CLAUDE.md` only points to it.
+- **2026-12-08:** No `setup.md` in this repo. `DESIGN-PLAN.md` holds the plan, and `HANDOFF.md`
+  holds the status.
+- **2026-12-08:** Plan in `DESIGN-PLAN.md` approved. The crash course purchase is on hold.
+- **2026-12-08:** Moved to the brand account as a **public** repo with a GitHub Pages website.
+  Private details were moved to a private repo before the first push.
+- **2026-12-08:** This repo is also a **teaching workspace**, using the layout of Matt Pocock's
+  `/teach` skill. Learning state lives in `MISSION.md`, `RESOURCES.md`, `NOTES.md`, `lessons/`,
+  `reference/` and `learning-records/`. Read `NOTES.md` before teaching.
+- **2026-12-08:** File-naming standard adopted (`docs/standards/file-naming.md`): root project docs
+  UPPERCASE, everything else lowercase-kebab-case. `design-plan.md` and `handoff.md` were renamed
+  to `DESIGN-PLAN.md` and `HANDOFF.md`. The owner wants industry and agent-neutral standards wherever possible.
+- **2026-12-08:** Muse (Meta) reads `AGENTS.md` (confirmed by the owner).

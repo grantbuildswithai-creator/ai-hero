@@ -1,0 +1,148 @@
+# Design plan: AI hero
+
+Status: **APPROVED 2026-12-08.** Phase 1 in progress.
+Keep this one file up to date. Get the owner's approval before building anything new.
+
+## Goal
+Use Matt Pocock's AI Hero material to become a non-technical builder who can **start, finish
+and maintain personal software and IT projects in a professional, competent way**, with the
+same routine on every project, machine and AI agent. Then share what's learned as a small,
+free, public course for friends.
+
+The three problems to fix:
+1. **No standard way to start and run projects** across agents (Claude Code, Antigravity,
+   Codex, Muse), two GitHub accounts and several machines (laptops, desktops, cloud servers).
+2. **Drift** in GitHub repos: inconsistent files, branches, accounts, and unbacked-up work.
+3. **No portable skills**: skills that only one agent can use.
+
+This repo is where the learning happens, where the standard gets written down, and where the
+public course website is published from.
+
+**Public repo:** nothing private goes here. Repo inventories, machine details and cleanup notes live
+in a separate private repo that the owner's agents can reach. (Its name isn't listed here, on purpose.)
+
+---
+
+## Part A: What Matt's material is (researched 2026-12-08)
+
+*Note: the teacher's name is **Matt Pocock**. He also created Total TypeScript.*
+
+| Resource | Cost | Fit | Source |
+|---|---|---|---|
+| **Skills repo** `mattpocock/skills`: about 30 small SKILL.md workflows (grill-me, to-spec, to-tickets, tdd, handoff, teach, writing-for-agents and others) | Free, MIT licence | **High.** Works with Claude Code, Codex, Copilot, Gemini CLI and others. | github.com/mattpocock/skills |
+| **AI Coding Crash Course**: self-paced, about 60 lessons; covers context, grilling, AGENTS.md, skills, specs, tickets and handoffs | **Paid** (price not shown on the page); 30-day refund | **High.** Says it works "even if you've never written software". Not tied to one agent. | aihero.dev/workshops/ai-coding-crash-course |
+| Free articles: What is an agent / the context window, plan mode, guide to AGENTS.md, 5 skills I use every day, tracer bullets, AI Coding Dictionary | Free | **High** as background reading | aihero.dev |
+| Cohort "Claude Code for Real Engineers" | Paid | Low for now: aimed at working developers | aihero.dev/cohorts |
+| GitHub org `ai-hero-dev`: TypeScript exercise repos for the paid courses, plus `ai-hero` (building AI apps) | Free to view; the crash course repo is "all rights reserved" | Low now; useful later for coding exercises | github.com/ai-hero-dev |
+
+**Matt's core ideas, in plain words:**
+1. **Grill before you build.** The agent interviews you until the plan has no gaps (`/grill-me`).
+2. **Shared language.** Keep a `GLOSSARY.md` of project words, so you and the agent mean the same thing.
+3. **Small AGENTS.md.** Only what the agent can't find by itself. Push detail into linked docs
+   ("progressive disclosure"). Don't list file paths, because they go stale.
+4. **Spec, then tickets.** Turn the plan into a spec, then into small "vertical slice" tickets ("tracer bullets").
+5. **Feedback loops.** Tests and checks tell the agent whether its work runs (`/tdd`).
+6. **Handoff.** Write the state down at the end, so a fresh agent can pick up (`/handoff`).
+7. **Learning workspace.** His `/teach` skill turns a folder into a course: `MISSION.md`,
+   `RESOURCES.md`, short HTML lessons, reference sheets and learning records.
+
+Not verified: the crash course price and full lesson list, and whether every skill works the same in Antigravity and Muse.
+
+**Copyright:** lessons here are our own words, linking to Matt's free articles. No paid course content is copied.
+
+---
+
+## Part B: The plan, in phases (one at a time, with approval between)
+
+### Phase 1: Learning workspace (in progress)
+- Matt's `/teach` layout: `MISSION.md`, `RESOURCES.md`, `NOTES.md`, `lessons/`, `reference/`, `learning-records/`. **Done.**
+- Matt's free skills installed for Claude Code. **Done.** Codex and Antigravity come later (Phase 4).
+- Lessons 1 (what an agent sees) and 2 (file names and capitals). **Built.** Lesson 3: the grill → spec → tickets → build → handoff loop.
+- Exercise: slim our own `AGENTS.md` using Matt's rules.
+- Crash course: on hold (owner's decision, 2026-12-08).
+
+### Phase 1b: Public course website (2026-12-08)
+- Moved to the brand account as a **public** repo, published with **GitHub Pages** (free hosting
+  from a public repo).
+- Private details were moved out before the first push; history starts clean; commits use GitHub's noreply email.
+- Website files: `index.html` (home), `README.md`, `LICENSE` (CC BY 4.0 for the lessons), `.nojekyll`.
+
+### Phase 2: House standard for projects
+One short written standard, kept in `docs/standards/`, that every project follows:
+- **File naming.** **Done:** `docs/standards/file-naming.md`.
+- **Start-up checklist:** repo on the right account, folder name = repo name, branch `main`, standard files.
+- **Standard files:** `README.md`, a small `AGENTS.md` (the source of truth), `CLAUDE.md` = `@AGENTS.md`,
+  `DESIGN-PLAN.md`, `HANDOFF.md`, and optionally `GLOSSARY.md`.
+- **Project lifecycle:** idea → grill → plan or spec → tickets → build in small tested slices → review → handoff → maintain.
+- **Session routine:** pull before work, read AGENTS.md and the handoff, commit and push after, update the handoff.
+- A **starter template repo**, so every new project starts the same way.
+
+### Phase 3: Repo cleanup ("hygiene")
+Apply the standard to the owner's existing repos, **one repo at a time, each with the owner's OK**.
+Archive rather than delete. Tracked in the owner's **private** cleanup repo, not here.
+
+### Phase 4: Portable skills library
+- One repo of `SKILL.md` skills (an open standard read by Claude Code, Codex, Gemini, Copilot and others).
+- A small sync script installs them into each agent's skills folder on each machine.
+- First skills: `start-project`, `end-session` (handoff), `repo-health-check`, `explain-like-im-learning`.
+- One "how I work" file shared by all agents, instead of one per agent.
+
+### Phase 5: Maintain
+A weekly routine: run `repo-health-check` across all repos, write a short report, then fix the reds.
+
+---
+
+## Tools and costs
+| Tool / service | What it's for | Cost |
+|---|---|---|
+| Matt's skills repo, free articles | Learning material and workflows | Free |
+| git, GitHub CLI (`gh`), GitHub Pages | Repos, cleanup, and the course website | Free |
+| AI Coding Crash Course | Structured course | Paid, optional, **on hold** |
+
+No new costs or accounts without the owner's OK.
+
+## Risks
+- **Copyright:** paid course content stays out of the repo. Links and our own words only.
+- **Privacy:** this repo is public. Repo inventories, machine details and personal email stay out
+  (see `AGENTS.md`, "Keep private details out").
+- **Doing too much at once:** one phase at a time, one repo at a time.
+- **Losing work during cleanup:** archive instead of delete, push before anything else, ask before each change.
+- **Matt's material is written for developers:** lessons translate it into plain language.
+
+## What "done" looks like
+| Part | Done when | How we test it (pass = ) |
+|---|---|---|
+| Learning | First 3 lessons completed | The owner explains the lifecycle from memory and passes the lesson quizzes |
+| Website | The course site is live and shareable | It loads at its github.io address; lessons show styles; quizzes work; a search of the whole history finds no private details |
+| Standard | Written standard and a starter template exist | A **non-Claude** agent starts a new project from the template using only AGENTS.md, and follows the routine without help |
+| Hygiene | Every repo passes the agreed checklist | `repo-health-check` reports zero red items |
+| Skills | Portable library installed on every machine | The same skill runs the same steps in Claude Code, Codex and Antigravity |
+| Overall | The owner runs a new project start to finish on the standard | Self-check: no step skipped, handoff current, repo clean |
+
+## Agents in use (researched 2026-12-08)
+| Agent | What it is | Reads `AGENTS.md`? |
+|---|---|---|
+| Claude Code | Anthropic's coding agent | Reads `CLAUDE.md`; ours imports `AGENTS.md` |
+| Codex | OpenAI's coding agent | Yes |
+| Antigravity | Google's agent IDE | Yes |
+| **Muse** | **Meta's consumer personal agent** (launched Sept 2026): app, muse.ai, WhatsApp. Does tasks like email, travel and forms; runs in its own cloud VM; a "Sentinel" agent approves internet access. | **Yes** (confirmed by the owner). Give it only the repos it needs. |
+
+Muse sources: [Meta announcement](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/),
+[Axios](https://axios.com/2026/09/08/meta-debuts-muse-personal-ai-agent),
+[TechCrunch](https://techcrunch.com/2026/09/08/meta-debuts-its-muse-ai-agent-will-consumers-trust-it/).
+Meta's separate coding agent, **Muse Code** (beta), is a different product
+([InfoWorld](https://www.infoworld.com/article/4206084/meta-launches-muse-code-for-complex-software-work-with-persistent-ai-agents.html)).
+
+## Decisions (2026-12-08)
+- Plan approved; start with Phase 1.
+- Crash course: **on hold**, possibly later.
+- **File-naming standard adopted:** `docs/standards/file-naming.md`.
+- **Guiding principle:** follow software-industry and agent-neutral standards wherever one exists;
+  invent house rules only where none exists, and label them as ours.
+- **Public course on the brand account**, `grantbuildswithai-creator/ai-hero`, published with GitHub
+  Pages, so the owner can share it with friends. Private details live in a separate private repo.
+
+## Open questions for the owner
+1. How this course relates to the owner's earlier private learning lab. Recommended: this repo is
+   the course and the standards; the other is a practice project that follows them.
+2. Should the lessons become less personal ("your laptop") so friends can follow them too?
