@@ -39,7 +39,8 @@ standards (`docs/standards/`). Stay on the core mission: teach the owner to work
   what's tested vs untested.
 - Run commands yourself rather than asking the owner to type them.
 - Follow industry and agent-neutral standards wherever one exists. House standards live in
-  `docs/standards/`; file and folder names follow `docs/standards/file-naming.md`.
+  `docs/standards/`: file and folder names follow `file-naming.md`; line endings are Linux-style (LF)
+  everywhere, set by `.gitattributes` (`line-endings.md`).
 
 ## Always ask the owner first
 - Anything that costs money or creates an account.
@@ -70,3 +71,5 @@ Commits use the brand account's GitHub "noreply" email (set in this repo's local
   UPPERCASE, everything else lowercase-kebab-case. `design-plan.md` and `handoff.md` were renamed
   to `DESIGN-PLAN.md` and `HANDOFF.md`. The owner wants industry and agent-neutral standards wherever possible.
 - **2026-12-08:** Muse (Meta) reads `AGENTS.md` (confirmed by the owner).
+- **2026-12-08:** Line-endings standard adopted (`docs/standards/line-endings.md`): LF everywhere via
+  `.gitattributes`, because the owner works cross-platform. Owner: "work under general conventions".

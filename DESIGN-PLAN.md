@@ -72,6 +72,7 @@ Not verified: the crash course price and full lesson list, and whether every ski
 ### Phase 2: House standard for projects
 One short written standard, kept in `docs/standards/`, that every project follows:
 - **File naming.** **Done:** `docs/standards/file-naming.md`.
+- **Line endings.** **Done:** `docs/standards/line-endings.md` (LF everywhere via `.gitattributes`).
 - **Start-up checklist:** repo on the right account, folder name = repo name, branch `main`, standard files.
 - **Standard files:** `README.md`, a small `AGENTS.md` (the source of truth), `CLAUDE.md` = `@AGENTS.md`,
   `DESIGN-PLAN.md`, `HANDOFF.md`, and optionally `GLOSSARY.md`.
@@ -139,6 +140,8 @@ Meta's separate coding agent, **Muse Code** (beta), is a different product
 - Plan approved; start with Phase 1.
 - Crash course: **on hold**, possibly later.
 - **File-naming standard adopted:** `docs/standards/file-naming.md`.
+- **Line-endings standard adopted:** LF everywhere via `.gitattributes` (`docs/standards/line-endings.md`).
+  The owner works cross-platform and wants to follow general conventions.
 - **Guiding principle:** follow software-industry and agent-neutral standards wherever one exists;
   invent house rules only where none exists, and label them as ours.
 - **Public course on the brand account**, `grantbuildswithai-creator/ai-hero`, published with GitHub

@@ -19,7 +19,7 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
   then `git push`, then `Remove-Item Env:GH_TOKEN`), or run `gh-use ai` first (switches every terminal).
 
 ## Next steps
-1. Owner takes Lessons 1 and 2 on the website. Then the agent writes learning record 0002 from how it went.
+1. Owner takes Lessons 1 and 2 on the website. Then the agent writes the next learning record from how it went.
 2. Owner types `/teach` to start Lesson 3: the grill → spec → tickets → build → handoff loop.
 3. Owner checks `MISSION.md` ("Out of scope" was guessed).
 4. Finish Phase 1: slim `AGENTS.md` per Matt's rules (an exercise). Then Phase 2 (house standard).
@@ -29,6 +29,8 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 ### 2026-12-08 (Claude Code)
 - Researched Matt Pocock's AI Hero material and Meta's Muse. Set up the learning workspace, Lesson 1,
   and Matt's skills. A second session built Lesson 2.
-- Adopted the file-naming standard.
+- Adopted the file-naming standard and the line-endings standard (LF everywhere via `.gitattributes`;
+  this repo was converted and tested). Old personal `ai-hero` repo deleted by the owner; this folder
+  was checked byte-for-byte against a fresh clone of the brand repo.
 - Moved the project to `grantbuildswithai-creator/ai-hero` (public). Private details went to a private
   repo first, history was rebuilt clean, and commits use the noreply email. Added the website files.
