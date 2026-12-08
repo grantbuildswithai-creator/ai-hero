@@ -5,42 +5,54 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 **This repo is public:** keep private details out (see `AGENTS.md`).
 
 ## Current status
-- Plan approved. **Phase 1 (learning workspace) mostly done:** MISSION, RESOURCES, NOTES,
-  learning record 0001, Lessons 1 and 2, glossary, shared assets.
-- Matt's skills (`mattpocock-skills` v1.3.1) are installed for Claude Code. `/teach`, `/grill-me`
-  and `/handoff` can only be started by the owner typing them.
-- File-naming standard adopted (`docs/standards/file-naming.md`).
+- Plan approved. **Phase 1 (learning workspace) nearly done:** MISSION, RESOURCES, NOTES, learning
+  records 0001-0004, **Lessons 1-3 built and live**, glossary, shared assets.
+- **The owner has taken Lessons 1-3** (scores 5/5, 3/5, 5/5). See `learning-records/0003` and `0004`.
+- Matt's skills (`mattpocock-skills` v1.3.1) are installed for Claude Code (user level, so every folder
+  on this laptop). `/teach`, `/grill-me` and `/handoff` can only be started by the owner typing them;
+  the `grilling` skill behind `/grill-me` can be started by the agent when the owner asks for a grill.
 - **Phase 1b done:** public repo `grantbuildswithai-creator/ai-hero`, website live at
-  https://grantbuildswithai.com/ai-hero/ (GitHub Pages, from `main` at the repo root). Checked 2026-12-08:
-  every page and asset returns 200, the live files match the repo, and no private details are on the pages.
-  The owner took Lessons 1 and 2 on the live site (2026-12-08) and reported nothing broken.
+  https://grantbuildswithai.com/ai-hero/ (GitHub Pages, from `main` at the repo root). A push
+  redeploys the site in about a minute.
 - **Pushing here:** the owner's default GitHub login is the personal account, so push with the brand
   login for that one command (PowerShell: `$env:GH_TOKEN = gh auth token --user grantbuildswithai-creator`,
   then `git push`, then `Remove-Item Env:GH_TOKEN`), or run `gh-use ai` first (switches every terminal).
+- Owner prefers web links opened in Chrome: `Start-Process chrome "<url>"`.
 
-## Paused: Phase 2 start-up checklist grill (2026-12-08)
-The owner may move the house standard to a separate **private** repo (named in the private cleanup
-repo, not here). Don't edit `GLOBAL.md`, `DESIGN-PLAN.md` or `docs/standards/` for these until the
-owner says where the standard lives.
-- **Settled:** public projects on the brand account, private on the personal account (update the global
-  rules file to match); every project lives in a `code` parent folder; folder name = repo name exactly;
-  a chunk gets its own spec when it takes more than one session; every project gets a Drive folder
-  holding at least `DESIGN-PLAN.md` as a Google Doc for the owner to review.
-- **Open:** grow the standard tracer-bullet style (few rules, one real repo, then expand)?; first
-  trial repo (proposed: `ai-hero`)?; earlier standards notes on the owner's desktop (being pushed to
-  the new repo); repo file is the original and the Google Doc a copy refreshed each session?; Drive
-  folder named exactly like the repo, inside the "Claude" folder?
-- **Also open:** this public course can't link to a private repo. Decide whether the existing
-  `docs/standards/` (file naming, line endings) stay here or move.
+## How this repo relates to `agent-standards` (decided 2026-12-08)
+- The house standard (Phase 2) and the portable rules and skills (Phase 4) now live in the owner's
+  **public** repo [`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards).
+  It is at **"version 0: idea-gathering only"**; its own `HANDOFF.md` and `DESIGN-PLAN.md` hold its state.
+- **The owner's plan:** take the courses here, then periodically carry the takeaways into the
+  **v0 Idea Inbox** in `agent-standards` (`DESIGN-PLAN.md`, section 3b).
+- This repo **teaches** the ideas; `agent-standards` **owns** the rules. Don't write standards here.
+  Still open: whether `docs/standards/` (file naming, line endings) stays here or moves there.
+- Phase 2 grill decisions made here on 2026-12-08 (carry them to the inbox): public projects on the
+  brand account, private on the personal one; every project in a `code` parent folder; folder name =
+  repo name exactly; a chunk gets its own spec when it takes more than one session, as a separate file
+  linked from `DESIGN-PLAN.md`; every project gets a Drive folder holding at least `DESIGN-PLAN.md` as a
+  Google Doc. Lesson 3 also suggests "grow the standard tracer-bullet style".
+- **Not this repo's job, but noticed:** `agent-standards` has uncommitted work on this laptop (the
+  owner said "not now" to pushing it, 2026-12-08). Its sync scripts must not run on the laptop yet.
 
 ## Next steps
-1. Owner takes Lesson 3 (`lessons/0003-the-project-loop.html`); the agent writes a learning record from it.
-2. Owner types `/grill-me` on the Phase 2 start-up checklist (Lesson 3's "try it for real" task).
+1. Owner takes the next lesson. Candidate Lesson 4: slimming `AGENTS.md` with Matt's rules (the
+   Phase 1 exercise). Start it with `/teach`.
+2. After each lesson: one or two takeaways go into the `agent-standards` v0 Idea Inbox.
 3. Owner checks `MISSION.md` ("Out of scope" was guessed).
-4. Finish Phase 1: slim `AGENTS.md` per Matt's rules (an exercise). Then Phase 2 (house standard).
-   Phase 3 cleanup happens in the owner's private cleanup repo, not here.
+4. `DESIGN-PLAN.md` here still describes Phases 2-5 as if they live in this repo. Update it to point
+   to `agent-standards` (with the owner's OK).
+5. Phase 3 cleanup (existing repos) is tracked in the owner's private cleanup repo, not here.
 
 ## Session log
+### 2026-12-08, third session (Claude Code)
+- Owner took Lesson 3: 5/5. Learning record 0004: chose "big plan per project + a spec per chunk",
+  with specs as separate files in `docs/specs/`. Recorded in `DESIGN-PLAN.md` and `AGENTS.md`.
+- Ran a `/grill-me`-style grill on the Phase 2 start-up checklist, then paused it when the owner
+  moved standards work to `agent-standards`.
+- Cloned `agent-standards` to the laptop (`code` folder), compared it with `claude-global` and this
+  repo, marked it planning-only, and recorded the grill's decisions there. The owner made it public.
+
 ### 2026-12-08, second session (Claude Code)
 - Owner took Lessons 1 (5/5) and 2 (3/5, reviewed, moved on). Wrote `learning-records/0003`.
 - Owner prefers links opened in Chrome; noted in `NOTES.md`.
