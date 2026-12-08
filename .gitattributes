@@ -1,0 +1,7 @@
+# Line endings: Linux-style (LF) everywhere, on every machine and for every agent.
+# House standard: docs/standards/line-endings.md
+* text=auto eol=lf
+
+# Windows batch files need Windows-style (CRLF) endings to run correctly.
+*.bat text eol=crlf
+*.cmd text eol=crlf
