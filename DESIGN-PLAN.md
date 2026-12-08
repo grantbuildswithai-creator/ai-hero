@@ -77,6 +77,9 @@ One short written standard, kept in `docs/standards/`, that every project follow
 - **Standard files:** `README.md`, a small `AGENTS.md` (the source of truth), `CLAUDE.md` = `@AGENTS.md`,
   `DESIGN-PLAN.md`, `HANDOFF.md`, and optionally `GLOSSARY.md`.
 - **Project lifecycle:** idea → grill → plan or spec → tickets → build in small tested slices → review → handoff → maintain.
+- **Planning levels (decided 2026-12-08):** one "big plan" per project (`DESIGN-PLAN.md`), plus a
+  smaller spec for each chunk big enough to need one (grill → spec → tickets). Still open: whether a
+  spec is its own file or a section of `DESIGN-PLAN.md`, and when a chunk is "big enough".
 - **Session routine:** pull before work, read AGENTS.md and the handoff, commit and push after, update the handoff.
 - A **starter template repo**, so every new project starts the same way.
 
@@ -146,6 +149,9 @@ Meta's separate coding agent, **Muse Code** (beta), is a different product
   invent house rules only where none exists, and label them as ours.
 - **Public course on the brand account**, `grantbuildswithai-creator/ai-hero`, published with GitHub
   Pages. Private details live in a separate private repo.
+- **Planning levels:** a big plan per project (`DESIGN-PLAN.md`) plus a smaller spec for each big
+  chunk, like Matt's `/to-spec`. Owner's choice after comparing the two in Lesson 3. Details go into
+  the Phase 2 grill.
 - **Stay on the core mission:** lessons are written for the owner, to teach them and help them
   work better with AI coding agents. A friends' version is a possible later rewrite, not current work.
 
