@@ -6,8 +6,9 @@ not in a file that only one tool reads.
 
 ## What this project is
 **AI hero**: a non-technical builder learning to run software and IT projects with AI agents,
-using Matt Pocock's AI Hero material. It's also a small **public course website** (GitHub Pages)
-for friends, and the home of the owner's agent-neutral house standards (`docs/standards/`).
+using Matt Pocock's AI Hero material. **The lessons are written for the owner** and published as a
+public website (GitHub Pages) for easy reading. It's also the home of the owner's agent-neutral house
+standards (`docs/standards/`). Stay on the core mission: teach the owner to work better with AI coding agents.
 
 ## Files in this repo
 | File | Purpose |

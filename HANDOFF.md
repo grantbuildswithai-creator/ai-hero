@@ -22,8 +22,7 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 1. Owner takes Lessons 1 and 2 on the website. Then the agent writes learning record 0002 from how it went.
 2. Owner types `/teach` to start Lesson 3: the grill → spec → tickets → build → handoff loop.
 3. Owner checks `MISSION.md` ("Out of scope" was guessed).
-4. Owner decides whether lessons should be less personal, so friends can follow them (DESIGN-PLAN open question 2).
-5. Finish Phase 1: slim `AGENTS.md` per Matt's rules (an exercise). Then Phase 2 (house standard).
+4. Finish Phase 1: slim `AGENTS.md` per Matt's rules (an exercise). Then Phase 2 (house standard).
    Phase 3 cleanup happens in the owner's private cleanup repo, not here.
 
 ## Session log

@@ -6,8 +6,10 @@ Keep this one file up to date. Get the owner's approval before building anything
 ## Goal
 Use Matt Pocock's AI Hero material to become a non-technical builder who can **start, finish
 and maintain personal software and IT projects in a professional, competent way**, with the
-same routine on every project, machine and AI agent. Then share what's learned as a small,
-free, public course for friends.
+same routine on every project, machine and AI agent.
+
+**The course is for the owner.** The public website is just a convenient place to read it. A
+version for friends may come later, as a separate rewrite (owner's decision, 2026-12-08).
 
 The three problems to fix:
 1. **No standard way to start and run projects** across agents (Claude Code, Antigravity,
@@ -140,9 +142,10 @@ Meta's separate coding agent, **Muse Code** (beta), is a different product
 - **Guiding principle:** follow software-industry and agent-neutral standards wherever one exists;
   invent house rules only where none exists, and label them as ours.
 - **Public course on the brand account**, `grantbuildswithai-creator/ai-hero`, published with GitHub
-  Pages, so the owner can share it with friends. Private details live in a separate private repo.
+  Pages. Private details live in a separate private repo.
+- **Stay on the core mission:** lessons are written for the owner, to teach them and help them
+  work better with AI coding agents. A friends' version is a possible later rewrite, not current work.
 
 ## Open questions for the owner
 1. How this course relates to the owner's earlier private learning lab. Recommended: this repo is
    the course and the standards; the other is a practice project that follows them.
-2. Should the lessons become less personal ("your laptop") so friends can follow them too?

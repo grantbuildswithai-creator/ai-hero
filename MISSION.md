@@ -22,3 +22,4 @@ software and IT projects and keep them working.
 - Learning to write code by hand, or deep TypeScript.
 - Building AI-powered apps (Matt's "AI engineering" and Vercel AI SDK material).
 - Paid cohorts.
+- A version of this course for friends (maybe later, as a separate rewrite).
