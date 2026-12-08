@@ -4,7 +4,7 @@ Free, plain-language lessons for non-programmers learning to plan, build and loo
 projects with AI coding agents, written while working through
 [Matt Pocock's AI Hero](https://www.aihero.dev/) material.
 
-**Read the lessons:** https://grantbuildswithai-creator.github.io/ai-hero/
+**Read the lessons:** https://grantbuildswithai.com/ai-hero/
 
 > Unofficial: not made by, or affiliated with, Matt Pocock or AI Hero.
 
