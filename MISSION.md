@@ -18,7 +18,7 @@ software and IT projects and keep them working.
 - No new paid courses for now (AI Coding Crash Course on hold, 2026-12-08).
 - Machines: Windows computers plus small cloud servers (Linux).
 
-## Out of scope (for now; confirm with owner)
+## Out of scope (for now; confirmed 2026-12-13)
 - Learning to write code by hand, or deep TypeScript.
 - Building AI-powered apps (Matt's "AI engineering" and Vercel AI SDK material).
 - Paid cohorts.

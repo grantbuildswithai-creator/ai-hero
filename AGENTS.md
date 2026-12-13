@@ -7,8 +7,9 @@ not in a file that only one tool reads.
 ## What this project is
 **AI hero**: a non-technical builder learning to run software and IT projects with AI agents,
 using Matt Pocock's AI Hero material. **The lessons are written for the owner** and published as a
-public website (GitHub Pages) for easy reading. It's also the home of the owner's agent-neutral house
-standards (`docs/standards/`). Stay on the core mission: teach the owner to work better with AI coding agents.
+public website (GitHub Pages) for easy reading. The owner's agent-neutral house standards live in
+[`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards). Stay on the
+core mission: teach the owner to work better with AI coding agents.
 
 ## Files in this repo
 | File | Purpose |
@@ -39,8 +40,10 @@ standards (`docs/standards/`). Stay on the core mission: teach the owner to work
   what's tested vs untested.
 - Run commands yourself rather than asking the owner to type them.
 - Follow industry and agent-neutral standards wherever one exists. House standards live in
-  `docs/standards/`: file and folder names follow `file-naming.md`; line endings are Linux-style (LF)
-  everywhere, set by `.gitattributes` (`line-endings.md`).
+  [`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards)
+  (`docs/standards/file-naming.md` and `docs/standards/line-endings.md`): file and folder names
+  follow `file-naming.md`; line endings are Linux-style (LF) everywhere, set by `.gitattributes`
+  (`line-endings.md`).
 
 ## Always ask the owner first
 - Anything that costs money or creates an account.
@@ -76,3 +79,6 @@ Commits use the brand account's GitHub "noreply" email (set in this repo's local
 - **2026-12-08:** Planning levels: one big plan per project (`DESIGN-PLAN.md`) plus a smaller spec for
   each big chunk (grill → spec → tickets). Specs are separate files in `docs/specs/`, linked from
   `DESIGN-PLAN.md`.
+- **2026-12-13:** Confirmed `MISSION.md` out-of-scope items, updated `DESIGN-PLAN.md` to point Phases 2,
+  4 and 5 to `grantindo74-arch/agent-standards`, and moved `docs/standards/` (`file-naming.md`,
+  `line-endings.md`) into `agent-standards`.

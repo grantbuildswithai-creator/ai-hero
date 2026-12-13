@@ -17,8 +17,8 @@ The three problems to fix:
 2. **Drift** in GitHub repos: inconsistent files, branches, accounts, and unbacked-up work.
 3. **No portable skills**: skills that only one agent can use.
 
-This repo is where the learning happens, where the standard gets written down, and where the
-public course website is published from.
+This repo is where the learning happens and where the public course website is published from. The
+house standards and portable skills live in [`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards).
 
 **Public repo:** nothing private goes here. Repo inventories, machine details and cleanup notes live
 in a separate private repo that the owner's agents can reach. (Its name isn't listed here, on purpose.)
@@ -69,33 +69,29 @@ Not verified: the crash course price and full lesson list, and whether every ski
 - Private details were moved out before the first push; history starts clean; commits use GitHub's noreply email.
 - Website files: `index.html` (home), `README.md`, `LICENSE` (CC BY 4.0 for the lessons), `.nojekyll`.
 
-### Phase 2: House standard for projects
-One short written standard, kept in `docs/standards/`, that every project follows:
-- **File naming.** **Done:** `docs/standards/file-naming.md`.
-- **Line endings.** **Done:** `docs/standards/line-endings.md` (LF everywhere via `.gitattributes`).
-- **Start-up checklist:** repo on the right account, folder name = repo name, branch `main`, standard files.
-- **Standard files:** `README.md`, a small `AGENTS.md` (the source of truth), `CLAUDE.md` = `@AGENTS.md`,
-  `DESIGN-PLAN.md`, `HANDOFF.md`, and optionally `GLOSSARY.md`.
-- **Project lifecycle:** idea → grill → plan or spec → tickets → build in small tested slices → review → handoff → maintain.
-- **Planning levels (decided 2026-12-08):** one "big plan" per project (`DESIGN-PLAN.md`), plus a
-  smaller spec for each chunk big enough to need one (grill → spec → tickets). **Each spec is its own
-  file** in `docs/specs/` (lowercase-kebab-case, e.g. `phase-2-house-standard.md`), and `DESIGN-PLAN.md`
-  links to it from that phase: progressive disclosure. Still open: when a chunk is "big enough".
-- **Session routine:** pull before work, read AGENTS.md and the handoff, commit and push after, update the handoff.
-- A **starter template repo**, so every new project starts the same way.
+### Phase 2: House standard for projects (moved to `agent-standards`)
+As decided on 2026-12-08 (with `docs/standards/` moved on 2026-12-13), the house standard now lives
+in [`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards), including:
+- [File-naming standard](https://github.com/grantindo74-arch/agent-standards/blob/main/docs/standards/file-naming.md)
+- [Line-endings standard](https://github.com/grantindo74-arch/agent-standards/blob/main/docs/standards/line-endings.md)
+
+This repo teaches the ideas; after each lesson, 1–2 takeaways go into `agent-standards`'s v0 Idea
+Inbox (`DESIGN-PLAN.md`, section 3b). Planning-level decisions made here on 2026-12-08 (big plan per
+project in `DESIGN-PLAN.md` plus separate chunk specs in `docs/specs/` when a chunk takes more than
+one session) were carried over to `agent-standards`.
 
 ### Phase 3: Repo cleanup ("hygiene")
 Apply the standard to the owner's existing repos, **one repo at a time, each with the owner's OK**.
 Archive rather than delete. Tracked in the owner's **private** cleanup repo, not here.
 
-### Phase 4: Portable skills library
-- One repo of `SKILL.md` skills (an open standard read by Claude Code, Codex, Gemini, Copilot and others).
-- A small sync script installs them into each agent's skills folder on each machine.
-- First skills: `start-project`, `end-session` (handoff), `repo-health-check`, `explain-like-im-learning`.
-- One "how I work" file shared by all agents, instead of one per agent.
+### Phase 4: Portable skills library (moved to `agent-standards`)
+Moved to [`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards),
+where the pan-agent `SKILL.md` pipeline, skills library, tool-specific adapters, and shared global
+rules now live.
 
-### Phase 5: Maintain
-A weekly routine: run `repo-health-check` across all repos, write a short report, then fix the reds.
+### Phase 5: Maintain (tracked in `agent-standards`)
+Weekly maintenance routines (such as a `repo-health-check` skill once built) will live in
+[`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards).
 
 ---
 
@@ -121,9 +117,9 @@ No new costs or accounts without the owner's OK.
 |---|---|---|
 | Learning | First 3 lessons completed | The owner explains the lifecycle from memory and passes the lesson quizzes |
 | Website | The course site is live and shareable | It loads at its github.io address; lessons show styles; quizzes work; a search of the whole history finds no private details |
-| Standard | Written standard and a starter template exist | A **non-Claude** agent starts a new project from the template using only AGENTS.md, and follows the routine without help |
-| Hygiene | Every repo passes the agreed checklist | `repo-health-check` reports zero red items |
-| Skills | Portable library installed on every machine | The same skill runs the same steps in Claude Code, Codex and Antigravity |
+| Standard *(in `agent-standards`)* | Written standard and a starter template exist | A **non-Claude** agent starts a new project from the template using only AGENTS.md, and follows the routine without help |
+| Hygiene *(in private cleanup repo)* | Every repo passes the agreed checklist | `repo-health-check` reports zero red items |
+| Skills *(in `agent-standards`)* | Portable library installed on every machine | The same skill runs the same steps in Claude Code, Codex and Antigravity |
 | Overall | The owner runs a new project start to finish on the standard | Self-check: no step skipped, handoff current, repo clean |
 
 ## Agents in use (researched 2026-12-08)
@@ -143,8 +139,8 @@ Meta's separate coding agent, **Muse Code** (beta), is a different product
 ## Decisions (2026-12-08)
 - Plan approved; start with Phase 1.
 - Crash course: **on hold**, possibly later.
-- **File-naming standard adopted:** `docs/standards/file-naming.md`.
-- **Line-endings standard adopted:** LF everywhere via `.gitattributes` (`docs/standards/line-endings.md`).
+- **File-naming standard adopted:** `docs/standards/file-naming.md` *(moved to `agent-standards`, 2026-12-13)*.
+- **Line-endings standard adopted:** LF everywhere via `.gitattributes` (`docs/standards/line-endings.md`) *(moved to `agent-standards`, 2026-12-13)*.
   The owner works cross-platform and wants to follow general conventions.
 - **Guiding principle:** follow software-industry and agent-neutral standards wherever one exists;
   invent house rules only where none exists, and label them as ours.
@@ -155,6 +151,11 @@ Meta's separate coding agent, **Muse Code** (beta), is a different product
   **separate files** in `docs/specs/`, linked from the plan. "How big is big enough" goes into the Phase 2 grill.
 - **Stay on the core mission:** lessons are written for the owner, to teach them and help them
   work better with AI coding agents. A friends' version is a possible later rewrite, not current work.
+
+## Decisions (2026-12-13)
+- **`MISSION.md` out-of-scope items confirmed** by the owner.
+- **Phases 2, 4 and 5 updated to point to [`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards)**, keeping this repo focused on learning and the public course website.
+- **Moved `docs/standards/` (`file-naming.md`, `line-endings.md`) to `grantindo74-arch/agent-standards`** (`docs/standards/`).
 
 ## Open questions for the owner
 1. How this course relates to the owner's earlier private learning lab. Recommended: this repo is

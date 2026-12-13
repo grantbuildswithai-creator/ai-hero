@@ -41,7 +41,7 @@ paid material stays on aihero.dev, and only links and our own notes go here.
 - [git-config: `core.ignoreCase`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreignoreCase)
   How git copes on case-insensitive file systems (set automatically on Windows). Use for: why git behaves oddly with capitals on Windows.
 - File-naming sources (GitHub Docs, Keep a Changelog, agents.md, Agent Skills spec, adr-tools) are
-  listed in `docs/standards/file-naming.md`. Use for: Lesson 2, and checking whether a name is a standard.
+  listed in [`file-naming.md` in `agent-standards`](https://github.com/grantindo74-arch/agent-standards/blob/main/docs/standards/file-naming.md). Use for: Lesson 2, and checking whether a name is a standard.
 
 ## Wisdom (Communities)
 *Candidates only, not vetted yet. Ask the owner whether they want communities at all.*

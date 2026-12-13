@@ -10,7 +10,7 @@ projects with AI coding agents, written while working through
 
 ## What's here
 - `lessons/`: short HTML lessons with quizzes. `reference/`: the glossary.
-- `docs/standards/`: house standards for running projects with any AI agent (start with file naming).
+- House standards and portable skills live in [`grantindo74-arch/agent-standards`](https://github.com/grantindo74-arch/agent-standards) (including [file naming](https://github.com/grantindo74-arch/agent-standards/blob/main/docs/standards/file-naming.md) and [line endings](https://github.com/grantindo74-arch/agent-standards/blob/main/docs/standards/line-endings.md)).
 - `MISSION.md`, `RESOURCES.md`, `NOTES.md`, `learning-records/`: the learning workspace
   (layout from Matt's [`/teach` skill](https://github.com/mattpocock/skills)).
 - `AGENTS.md`: instructions for AI agents working in this repo (`CLAUDE.md` points to it).

@@ -26,25 +26,27 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 - **The owner's plan:** take the courses here, then periodically carry the takeaways into the
   **v0 Idea Inbox** in `agent-standards` (`DESIGN-PLAN.md`, section 3b).
 - This repo **teaches** the ideas; `agent-standards` **owns** the rules. Don't write standards here.
-  Still open: whether `docs/standards/` (file naming, line endings) stays here or moves there.
+  `docs/standards/` (`file-naming.md`, `line-endings.md`) moved to `agent-standards` on 2026-12-13.
 - Phase 2 grill decisions made here on 2026-12-08 (carry them to the inbox): public projects on the
   brand account, private on the personal one; every project in a `code` parent folder; folder name =
   repo name exactly; a chunk gets its own spec when it takes more than one session, as a separate file
   linked from `DESIGN-PLAN.md`; every project gets a Drive folder holding at least `DESIGN-PLAN.md` as a
   Google Doc. Lesson 3 also suggests "grow the standard tracer-bullet style".
-- **Not this repo's job, but noticed:** `agent-standards` has uncommitted work on this laptop (the
-  owner said "not now" to pushing it, 2026-12-08). Its sync scripts must not run on the laptop yet.
+- **Not this repo's job, but noticed:** `agent-standards` is clean on the Desktop clone (2026-12-13); its sync scripts remain on hold until v1.
 
 ## Next steps
-1. Owner takes the next lesson. Candidate Lesson 4: slimming `AGENTS.md` with Matt's rules (the
-   Phase 1 exercise). Start it with `/teach`.
-2. After each lesson: one or two takeaways go into the `agent-standards` v0 Idea Inbox.
-3. Owner checks `MISSION.md` ("Out of scope" was guessed).
-4. `DESIGN-PLAN.md` here still describes Phases 2-5 as if they live in this repo. Update it to point
-   to `agent-standards` (with the owner's OK).
-5. Phase 3 cleanup (existing repos) is tracked in the owner's private cleanup repo, not here.
+1. Push the pending local commits (first `agent-standards`, then `ai-hero`, with the owner's OK) so the
+   new standards URLs are live before `ai-hero` links to them.
+2. Build and take Lesson 4: slimming `AGENTS.md` with Matt's rules (the Phase 1 exercise).
+3. After each lesson: one or two takeaways go into the `agent-standards` v0 Idea Inbox.
+4. Phase 3 cleanup (existing repos) stays tracked in the owner's private cleanup repo, not here.
 
 ## Session log
+### 2026-12-13 (Antigravity, Desktop)
+- Cloned `grantbuildswithai-creator/ai-hero` into `c:\Users\user\code\ai-hero` and pinned repo-local Git author identity (`grantbuildswithai-creator` noreply).
+- Owner confirmed `MISSION.md` out-of-scope items (`2026-12-13`).
+- Moved `docs/standards/` (`file-naming.md`, `line-endings.md`) to `grantindo74-arch/agent-standards`, and updated `DESIGN-PLAN.md`, `AGENTS.md`, `index.html`, `lessons/0002-file-names-and-capitals.html`, `README.md`, and `RESOURCES.md` to point to `agent-standards`.
+- Local commits created in both repos (`agent-standards` and `ai-hero`); awaiting owner OK before pushing.
 ### 2026-12-08, third session (Claude Code)
 - Owner took Lesson 3: 5/5. Learning record 0004: chose "big plan per project + a spec per chunk",
   with specs as separate files in `docs/specs/`. Recorded in `DESIGN-PLAN.md` and `AGENTS.md`.
