@@ -35,18 +35,18 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 - **Not this repo's job, but noticed:** `agent-standards` is clean on the Desktop clone (2026-12-13); its sync scripts remain on hold until v1.
 
 ## Next steps
-1. Push the pending local commits (first `agent-standards`, then `ai-hero`, with the owner's OK) so the
-   new standards URLs are live before `ai-hero` links to them.
+1. Push the pending local commits in `ai-hero` (paused at Gate 5 live auto-deploy guard; `agent-standards` is already pushed so the new standards URLs are live).
 2. Build and take Lesson 4: slimming `AGENTS.md` with Matt's rules (the Phase 1 exercise).
 3. After each lesson: one or two takeaways go into the `agent-standards` v0 Idea Inbox.
 4. Phase 3 cleanup (existing repos) stays tracked in the owner's private cleanup repo, not here.
 
 ## Session log
 ### 2026-12-13 (Antigravity, Desktop)
-- Cloned `grantbuildswithai-creator/ai-hero` into `c:\Users\user\code\ai-hero` and pinned repo-local Git author identity (`grantbuildswithai-creator` noreply).
+- Cloned `grantbuildswithai-creator/ai-hero` into the Desktop code folder and pinned repo-local Git author identity (`grantbuildswithai-creator` noreply).
 - Owner confirmed `MISSION.md` out-of-scope items (`2026-12-13`).
 - Moved `docs/standards/` (`file-naming.md`, `line-endings.md`) to `grantindo74-arch/agent-standards`, and updated `DESIGN-PLAN.md`, `AGENTS.md`, `index.html`, `lessons/0002-file-names-and-capitals.html`, `README.md`, and `RESOURCES.md` to point to `agent-standards`.
-- Local commits created in both repos (`agent-standards` and `ai-hero`); awaiting owner OK before pushing.
+- **Tested vs. untested:** Verified local LF line endings (`git ls-files --eol`), zero leftover old standards links, and privacy grep clean. Untested: live GitHub Pages redeploy and browser click-through of updated links in `index.html` and Lesson 2.
+- Pushed `agent-standards` to `origin/main`; `ai-hero` commits are local-only, paused at Gate 5 awaiting explicit owner OK before pushing to live GitHub Pages.
 ### 2026-12-08, third session (Claude Code)
 - Owner took Lesson 3: 5/5. Learning record 0004: chose "big plan per project + a spec per chunk",
   with specs as separate files in `docs/specs/`. Recorded in `DESIGN-PLAN.md` and `AGENTS.md`.
