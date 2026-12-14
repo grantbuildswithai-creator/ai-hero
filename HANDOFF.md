@@ -5,6 +5,7 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 **This repo is public:** keep private details out (see `AGENTS.md`).
 
 ## Current status
+- **Last updated:** 2026-12-14 (Antigravity, Desktop) — today's `HANDOFF.md` update is committed locally (paused at Gate 5 before pushing to live GitHub Pages); all prior 2026-12-13 updates are synced with `origin/main`.
 - Plan approved. **Phase 1 (learning workspace) nearly done:** MISSION, RESOURCES, NOTES, learning
   records 0001-0004, **Lessons 1-3 built and live**, glossary, shared assets.
 - **The owner has taken Lessons 1-3** (scores 5/5, 3/5, 5/5). See `learning-records/0003` and `0004`.
@@ -35,12 +36,17 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 - **Not this repo's job, but noticed:** `agent-standards` is clean on the Desktop clone (2026-12-13); its sync scripts remain on hold until v1.
 
 ## Next steps
-1. Push the pending local commits in `ai-hero` (paused at Gate 5 live auto-deploy guard; `agent-standards` is already pushed so the new standards URLs are live).
+1. Optionally push today's local `HANDOFF.md` commit (paused at Gate 5 live auto-deploy guard; no site/lesson files changed).
 2. Build and take Lesson 4: slimming `AGENTS.md` with Matt's rules (the Phase 1 exercise).
 3. After each lesson: one or two takeaways go into the `agent-standards` v0 Idea Inbox.
 4. Phase 3 cleanup (existing repos) stays tracked in the owner's private cleanup repo, not here.
 
 ## Session log
+### 2026-12-14 (Antigravity, Desktop)
+- Learning & architecture Q&A covering Google Colab vs. Google Codelabs and Google Cloud Run (containers, serverless scale-to-zero, stateless vs. VM trade-offs, Always Free limits, and auth/cost guardrails).
+- Ran `/grill-me` and `/plan` for a Cloud Run multimodal explorer app; owner opted to execute that build in the separate public `genealogy-setup` workspace rather than here.
+- **Tested vs. untested:** No code or site files changed in `ai-hero`; only `HANDOFF.md` updated locally (paused at Gate 5 awaiting explicit owner OK before pushing to live GitHub Pages).
+
 ### 2026-12-13 (Antigravity, Desktop)
 - Cloned `grantbuildswithai-creator/ai-hero` into the Desktop code folder and pinned repo-local Git author identity (`grantbuildswithai-creator` noreply).
 - Owner confirmed `MISSION.md` out-of-scope items (`2026-12-13`).
