@@ -5,7 +5,10 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 **This repo is public:** keep private details out (see `AGENTS.md`).
 
 ## Current status
-- **Last updated:** 2026-12-14 (Antigravity, Desktop) — today's `HANDOFF.md` update is committed locally (paused at Gate 5 before pushing to live GitHub Pages); all prior 2026-12-13 updates are synced with `origin/main`.
+- **Last updated:** 2026-12-14 (Claude Code, laptop). All work from both working copies (laptop and
+  Desktop) is combined and pushed; `main` matches `origin/main`.
+- **Two working copies exist** (laptop and Desktop), used by different agents. Always pull first
+  (`/start-session`) so their histories don't split again, as they did on 2026-12-14.
 - Plan approved. **Phase 1 (learning workspace) nearly done:** MISSION, RESOURCES, NOTES, learning
   records 0001-0004, **Lessons 1-3 built and live**, glossary, shared assets.
 - **The owner has taken Lessons 1-3** (scores 5/5, 3/5, 5/5). See `learning-records/0003` and `0004`.
@@ -38,12 +41,25 @@ Put the newest entry at the top. Check the live state (git, GitHub) before actin
 - **Not this repo's job, but noticed:** `agent-standards` is clean on the Desktop clone (2026-12-13); its sync scripts remain on hold until v1.
 
 ## Next steps
-1. Optionally push today's local `HANDOFF.md` commit (paused at Gate 5 live auto-deploy guard; no site/lesson files changed).
+1. **Desktop copy:** run `/start-session` (or `git pull --ff-only`) there before any new work, so it
+   picks up today's combined history.
 2. Build and take Lesson 4: slimming `AGENTS.md` with Matt's rules (the Phase 1 exercise).
 3. After each lesson: one or two takeaways go into the `agent-standards` v0 Idea Inbox.
 4. Phase 3 cleanup (existing repos) stays tracked in the owner's private cleanup repo, not here.
+5. Possible later: add the 2026-12-08 course picks to `RESOURCES.md`, and build the
+   "How to vet a course or book" lesson idea (both in the 2026-12-08 late session log).
 
 ## Session log
+### 2026-12-14, later (Claude Code, laptop)
+- Ran `/start-session`: switched `gh` to the brand account; found the history **split** (2 unpushed
+  laptop commits from 2026-12-08 vs 3 Desktop commits from 2026-12-13/14 on GitHub).
+- With the owner's OK: saved a local-only backup branch, rebased the 2 laptop commits onto GitHub's 3,
+  and resolved two "both sides added an entry here" conflicts in `AGENTS.md` and `HANDOFF.md` by
+  keeping both, in date order. Pushed (`a660a42..51ef25e`). The Desktop session's 12-14 commit, noted
+  below as awaiting push, had already reached GitHub.
+- **Tested:** no conflict markers left, LF line endings, privacy scan clean, GitHub Pages build
+  "built" and the site returns 200. **Untested:** browser click-through (only `.md` files changed).
+
 ### 2026-12-14 (Antigravity, Desktop)
 - Learning & architecture Q&A covering Google Colab vs. Google Codelabs and Google Cloud Run (containers, serverless scale-to-zero, stateless vs. VM trade-offs, Always Free limits, and auth/cost guardrails).
 - Ran `/grill-me` and `/plan` for a Cloud Run multimodal explorer app; owner opted to execute that build in the separate public `genealogy-setup` workspace rather than here.
